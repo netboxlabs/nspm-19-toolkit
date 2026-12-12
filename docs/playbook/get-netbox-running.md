@@ -1,6 +1,6 @@
 # Get NetBox running
 
-!!! info "Already running NetBox 4.4 or later?"
+!!! tip "Already running NetBox 4.4 or later?"
     Skip ahead to [Preparing NetBox for NSPM-19](prepare-netbox.md). Before you load NSPM-19 data, skim the [hardening checklist](#hardening-checklist) below to confirm your instance suits it.
 
 The memo doesn't set a deadline for this step, but every later step depends on it. Aim to finish it in the first week, alongside naming your Action Officer, so the 30-day inventory clock isn't spent installing software.
