@@ -6,7 +6,7 @@
 
 This repository contains:
 
-- **[A guide](docs/index.md)**, also published as a website. It lays out the memo's requirements as a step-by-step plan, with a deadline-by-deadline playbook from day 0 (getting NetBox running) to month 12.
+- **[A guide](docs/index.md)**, also published as a website. It lays out the memo's requirements as a step-by-step plan, with a deadline-by-deadline playbook from getting NetBox running to month 12.
 - **[A working starter kit](kit/README.md)** for NetBox 4.4+ (tested on 4.7):
   - a one-command bootstrap that adds NSPM-19 fields, tags, saved filters, and export templates
   - seven NetBox scripts: discovery sync, inventory and gaps, high-impact register, exposure review, scan scope, end-of-life roadmap, and an Action Officer status summary
@@ -24,7 +24,7 @@ python3 kit/bootstrap/nspm19_bootstrap.py
 # Then upload kit/scripts/nspm19.py in NetBox: Customization > Scripts > Add
 ```
 
-Need NetBox first? See [Day 0: Get NetBox running](docs/playbook/day-0-netbox.md). For the whole sequence, start with [the plan at a glance](docs/plan-at-a-glance.md).
+Need NetBox first? See [Get NetBox running](docs/playbook/get-netbox-running.md). The [Preparing NetBox for NSPM-19](docs/playbook/prepare-netbox.md) page covers the bootstrap and scripts in more detail. For the whole sequence, start with [the plan at a glance](docs/plan-at-a-glance.md).
 
 ## Build the site
 

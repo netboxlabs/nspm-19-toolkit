@@ -16,7 +16,7 @@ That record is what [NetBox](https://github.com/netbox-community/netbox) was bui
 <div class="grid cards" markdown>
 
 - **[The plan at a glance](plan-at-a-glance.md):** each requirement in timeline order, with the memo section, what we understand it to require, and how the toolkit helps.
-- **[The playbook](playbook/day-0-netbox.md):** step by step, deadline by deadline, from getting NetBox running (day 0) to month 12.
+- **[The playbook](playbook/get-netbox-running.md):** step by step, deadline by deadline, from getting NetBox running to month 12.
 - **[The starter kit](https://github.com/netboxlabs/nspm-19-toolkit/tree/main/kit):** working code. A one-command NetBox setup, seven NSPM-19 reports and tools, discovery configuration, an nmap importer, and AI integration. All of it is Apache 2.0 licensed.
 - **[Printable checklist](checklist.md):** one page for your Action Officer.
 
@@ -28,7 +28,7 @@ Deadlines run from the memo's date, December 11, 2026.
 
 | When | Date | What | Memo |
 | --- | --- | --- | --- |
-| Day 0 | Now | Get NetBox running, unless your agency already has it | (2(b) applies) |
+| First week | Now | Get NetBox running (unless your agency already has it) and prepare it for NSPM-19 | (2(b) applies) |
 | Day 15 | Dec 26, 2026 | Designate a senior official as Action Officer | 6(b) |
 | Day 30 | Jan 10, 2027 | Dynamically maintained inventory of internet-facing IT and OT systems | 2(a)(i) |
 | Day 60 | Feb 9, 2027 | Identify high-impact systems (FIPS 200) in that inventory | 2(a)(v) |
@@ -44,7 +44,7 @@ Deadlines run from the memo's date, December 11, 2026.
 
 ## Start today: the first 48 hours
 
-1. **Stand up NetBox** inside your authorization boundary ([Day 0](playbook/day-0-netbox.md)). If your agency already runs NetBox, use it.
+1. **Stand up NetBox** inside your authorization boundary ([Get NetBox running](playbook/get-netbox-running.md)). If your agency already runs NetBox, use it.
 2. **Run the bootstrap.** One command adds the NSPM-19 fields, tags, saved filters, and export templates. It never deletes anything, and it leaves your own settings alone unless you ask it to overwrite them.
 3. **Declare your public address space.** Record your agency's registered public prefixes in NetBox and tag them `nspm19-agency-public`. Everything else is measured against them.
 4. **Load what you already know:** spreadsheets, CMDB exports, firewall NAT tables, DNS zones, and cloud public IPs, through CSV import or the API.

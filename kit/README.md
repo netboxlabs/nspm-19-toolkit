@@ -38,7 +38,7 @@ python3 kit/sample-data/load_sample_data.py
 #          $NETBOX_URL/api/extras/scripts/upload/)
 ```
 
-Then follow the [playbook](../docs/playbook/day-15-action-officer.md).
+Then follow the [plan at a glance](../docs/plan-at-a-glance.md). [Preparing NetBox for NSPM-19](../docs/playbook/prepare-netbox.md) covers these setup steps in more detail.
 
 ## What the bootstrap adds
 

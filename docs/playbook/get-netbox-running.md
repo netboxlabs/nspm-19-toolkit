@@ -1,6 +1,6 @@
-# Day 0: Get NetBox running
+# Get NetBox running
 
-**Already running NetBox 4.4 or later?** Skip ahead to [Day 15](day-15-action-officer.md). Before you load NSPM-19 data, skim the [hardening checklist](#hardening-checklist) below to confirm your instance suits it.
+**Already running NetBox 4.4 or later?** Skip ahead to [Preparing NetBox for NSPM-19](prepare-netbox.md). Before you load NSPM-19 data, skim the [hardening checklist](#hardening-checklist) below to confirm your instance suits it.
 
 The memo doesn't set a deadline for this step, but every later step depends on it. Aim to finish it in the first week, alongside naming your Action Officer, so the 30-day inventory clock isn't spent installing software.
 
@@ -65,4 +65,4 @@ NetBox, orb-agent, and this kit all work without internet access. The kit's own 
 - [ ] The hardening checklist is complete, or has a dated plan
 - [ ] SSO and roles are in place for the people who will work in it
 
-**Next:** [Day 15: Action Officer and toolkit setup](day-15-action-officer.md)
+**Next:** [Preparing NetBox for NSPM-19](prepare-netbox.md)

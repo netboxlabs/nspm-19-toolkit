@@ -9,7 +9,10 @@ NSPM-19 gives each federal civilian agency a series of deadlines over twelve mon
 
 Section 2 directs "each Federal civilian agency, as defined in section 7(a) of this memorandum." Section 7(a) uses the definition of "agency" in 44 U.S.C. 3502(1), "excepting the military departments." Under sec. 8(b), actions concerning national security systems "shall be carried out consistent with National Security Presidential Memorandum 12" (NSPM-12). Agencies take the sec. 2(a) actions "using SI models and SI-enabled tools as authorized, appropriate, and effective."
 
-## Day 0: Get NetBox running
+## Get NetBox running
+
+Recommended in the first week
+{ .subtitle }
 
 !!! info "If your agency already runs NetBox 4.4 or later, skip this step."
 
@@ -19,9 +22,22 @@ Section 2 directs "each Federal civilian agency, as defined in section 7(a) of t
 
 **How the toolkit helps.** It compares the three ways to run NetBox: self-hosted NetBox Community, NetBox Enterprise, and NetBox Cloud. Community is enough for everything in this toolkit. The page also includes a hardening checklist aimed at sec. 2(b) and a short path to a working instance.
 
-**Playbook:** [Day 0: Get NetBox running](playbook/day-0-netbox.md)
+**Playbook:** [Get NetBox running](playbook/get-netbox-running.md)
 
-## Day 15: Name an Action Officer and set up the toolkit
+## Prepare NetBox for NSPM-19
+
+Recommended before day 15
+{ .subtitle }
+
+**Memo:** no deadline of its own. It supports every step from day 30 on.
+
+**What it takes.** NetBox needs a few additions to track what the memo asks for, and the people doing the work need access. Agencies that already run NetBox start here.
+
+**How the toolkit helps.** One command adds the NSPM-19 custom fields, tags, saved filters, and export templates. You then upload the seven NSPM-19 scripts and give each part of the working team suitable roles. Do it alongside the day 15 deliverable, so day 30 isn't spent on setup.
+
+**Playbook:** [Preparing NetBox for NSPM-19](playbook/prepare-netbox.md)
+
+## Day 15: Designate an Action Officer
 
 Due December 26, 2026
 { .subtitle }
@@ -30,12 +46,12 @@ Due December 26, 2026
 
 **What the memo asks.** The head of the agency designates a senior official as Action Officer and identifies that official to the NCD and NSC/HSC staff. The agency's written summaries go through this person (sec. 2(a)(iv) and 2(a)(ix)).
 
-**How the toolkit helps.** Use these two weeks to get the tooling ready, so day 30 isn't spent on setup. One command adds the NSPM-19 custom fields, tags, saved filters, and export templates to NetBox. You then upload the seven NSPM-19 scripts and give the Action Officer's team suitable roles.
+**How the toolkit helps.** This deliverable doesn't involve NetBox. The playbook page suggests the working team the Action Officer will need, across network, cloud, OT, security operations, and system owners.
 
 ??? quote "Memo text: sec. 6(b)"
     "Within 15 days of the date of this memorandum, the heads of agencies with responsibilities under this memorandum shall designate a senior official to serve as that agency's Action Officer and identify that official to the NCD and NSC/HSC staff."
 
-**Playbook:** [Day 15: Action Officer and toolkit setup](playbook/day-15-action-officer.md)
+**Playbook:** [Day 15: Designate an Action Officer](playbook/day-15-action-officer.md)
 
 ## Day 30: Build the internet-facing inventory
 
@@ -213,7 +229,7 @@ Due no later than December 11, 2027
 
 **What the memo asks.** Inventories and assessments are "handled and protected consistent with their sensitivity," including as CUI or classified information where appropriate.
 
-**How the toolkit helps.** Everything in the toolkit runs inside your authorization boundary, including on disconnected networks, and the kit's own code makes no outbound calls. The [Day 0](playbook/day-0-netbox.md) hardening checklist covers network placement, SSO, roles, change logging, backups, and marking.
+**How the toolkit helps.** Everything in the toolkit runs inside your authorization boundary, including on disconnected networks, and the kit's own code makes no outbound calls. The hardening checklist in [Get NetBox running](playbook/get-netbox-running.md#hardening-checklist) covers network placement, SSO, roles, change logging, backups, and marking.
 
 ??? quote "Memo text: sec. 2(b)"
     "Inventories and assessments under this section shall be handled and protected consistent with their sensitivity, including as controlled unclassified information or classified information where appropriate."
