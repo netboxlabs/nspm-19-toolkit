@@ -1,0 +1,6 @@
+{#- NSPM-19 toolkit: device or VM inventory export. SPDX-License-Identifier: Apache-2.0 -#}
+{%- macro q(v) %}"{{ (v if v is not none else '')|string|replace('"', '""') }}"{% endmacro -%}
+name,status,role,site,primary_ip,platform,system_id,it_ot,fips199_impact,exposure,risk,remediation_status,last_vuln_scan,validated_findings,eol_date,replacement_target
+{% for obj in queryset -%}
+{{ q(obj.name) }},{{ q(obj.status) }},{{ q(obj.role) }},{{ q(obj.site) }},{{ q(obj.primary_ip) }},{{ q(obj.platform) }},{{ q(obj.cf.nspm19_system_id) }},{{ q(obj.cf.nspm19_it_ot) }},{{ q(obj.cf.nspm19_fips199_impact) }},{{ q(obj.cf.nspm19_exposure) }},{{ q(obj.cf.nspm19_risk) }},{{ q(obj.cf.nspm19_remediation_status) }},{{ q(obj.cf.nspm19_last_vuln_scan) }},{{ q(obj.cf.nspm19_validated_findings) }},{{ q(obj.cf.nspm19_eol_date) }},{{ q(obj.cf.nspm19_replacement_target) }}
+{% endfor %}

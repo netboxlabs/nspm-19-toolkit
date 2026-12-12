@@ -1,0 +1,18 @@
+/* NSPM-19 toolkit */
+.md-typeset table:not([class]) { font-size: 0.72rem; }
+.deadline { font-weight: 700; white-space: nowrap; }
+@media print {
+  .md-header, .md-sidebar, .md-footer, .md-source, .md-search, .md-tabs, .headerlink { display: none !important; }
+  .md-main__inner { margin: 0 !important; }
+  .md-content { max-width: 100% !important; margin: 0 !important; }
+  .md-typeset { font-size: 9.5pt; }
+  .md-typeset h1 { font-size: 16pt; margin-bottom: 0.2em; }
+  .md-typeset h2 { font-size: 11pt; margin: 0.55em 0 0.1em; }
+  .md-typeset ul { margin-top: 0.1em; margin-bottom: 0.1em; }
+  .md-typeset li { margin-bottom: 0; }
+  .md-typeset .task-list-item { margin-top: 0; line-height: 1.35; }
+  .md-typeset p { margin: 0.3em 0; }
+  .no-print { display: none !important; }
+  .md-typeset .admonition { font-size: 8.5pt; }
+  @page { size: letter; margin: 0.5in; }
+}

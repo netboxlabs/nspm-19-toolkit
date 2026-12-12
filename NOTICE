@@ -1,0 +1,21 @@
+NSPM-19 Compliance Toolkit
+Copyright NetBox Labs, Inc.
+
+Code (everything under kit/, plus zensical.toml and other build files) is licensed
+under the Apache License, Version 2.0. See LICENSE.
+
+Written guidance (everything under docs/, and README.md) is licensed
+under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+See LICENSE-docs.
+
+Quotations from National Security Presidential Memorandum NSPM-19 (December 11,
+2026) are from a work of the United States Government and are not subject to
+copyright in the United States.
+
+NetBox is open source software licensed under Apache 2.0. "NetBox", "NetBox Labs",
+and related marks are trademarks of NetBox Labs, Inc. Other names are the
+property of their respective owners.
+
+This toolkit is guidance, not legal advice. Using it does not by itself establish
+compliance with NSPM-19 or any other requirement. Each agency remains responsible
+for its own determinations.

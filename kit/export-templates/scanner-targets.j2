@@ -1,0 +1,3 @@
+{#- NSPM-19 toolkit: one address per line, suitable for `nmap -iL`, OpenVAS/Greenbone target lists, or Nessus. Filter the IP list first, for example with the saved filter "NSPM-19: internet-facing IP addresses". SPDX-License-Identifier: Apache-2.0 -#}
+{% for ip in queryset %}{{ ip.address.ip }}
+{% endfor %}

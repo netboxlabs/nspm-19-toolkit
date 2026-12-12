@@ -1,0 +1,60 @@
+# Site configuration for Zensical (https://zensical.org).
+# Build: zensical build    Preview: zensical serve
+
+[project]
+site_name = "NSPM-19 Compliance Toolkit"
+site_description = "A free toolkit for meeting NSPM-19's internet-facing inventory, risk, and end-of-life requirements with open source NetBox."
+site_author = "NetBox Labs"
+copyright = "Guidance © NetBox Labs, Inc., licensed CC BY 4.0. Code licensed Apache 2.0. This toolkit is guidance, not legal advice."
+repo_url = "https://github.com/netboxlabs/nspm-19-toolkit"
+repo_name = "netboxlabs/nspm-19-toolkit"
+edit_uri = ""
+
+extra_css = ["stylesheets/extra.css"]
+
+nav = [
+  { "Overview" = "index.md" },
+  { "The memo at a glance" = "memo-at-a-glance.md" },
+  { "Requirements matrix" = "requirements-matrix.md" },
+  { "Playbook" = [
+    { "Day 15: Action Officer and setup" = "playbook/day-15-action-officer.md" },
+    { "Day 30: Internet-facing inventory" = "playbook/day-30-internet-facing-inventory.md" },
+    { "Day 60: High-impact systems" = "playbook/day-60-high-impact-systems.md" },
+    { "Day 60: Deep scan scoping" = "playbook/day-60-deep-scan-scoping.md" },
+    { "Day 90: Risk and exposure" = "playbook/day-90-risk-and-exposure.md" },
+    { "Day 180: Everything else" = "playbook/day-180-non-high-impact.md" },
+    { "Month 12: End-of-life roadmap" = "playbook/month-12-eol-roadmap.md" },
+    { "Reporting to the NCD" = "playbook/reporting.md" },
+  ] },
+  { "Keeping it dynamic" = "keeping-it-dynamic.md" },
+  { "Putting authorized AI to work" = "authorized-ai.md" },
+  { "Secure deployment" = "secure-deployment.md" },
+  { "Related federal guidance" = "related-guidance.md" },
+  { "Printable checklist" = "checklist.md" },
+  { "Beyond the deadline" = "beyond-the-deadline.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.top",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "teal"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.superfences = {}
+pymdownx.tasklist.custom_checkbox = true

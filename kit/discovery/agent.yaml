@@ -1,0 +1,91 @@
+# NSPM-19 toolkit: orb-agent configuration for internet-facing discovery.
+# SPDX-License-Identifier: Apache-2.0
+#
+# orb-agent is open source (Apache 2.0) and in Public Preview. It sends results to NetBox
+# through Diode, which is free to use under the NetBox Limited Use License.
+#
+# Before you run this:
+#   1. Replace the example ranges (RFC 5737 documentation space) with your agency's
+#      registered public address space, the same prefixes you tagged nspm19-agency-public.
+#   2. Only scan address space your agency owns and has authorized you to scan. Coordinate
+#      with your SOC so scheduled scans aren't mistaken for an attack.
+#   3. Set DIODE_CLIENT_ID and DIODE_CLIENT_SECRET in the environment (see kit/deploy/README.md).
+#   4. Start with dry_run: true. The agent writes what it would send to /opt/orb instead of NetBox.
+#
+# Run:
+#   docker run --net=host -v ${PWD}:/opt/orb/ \
+#     -e DIODE_CLIENT_ID -e DIODE_CLIENT_SECRET \
+#     netboxlabs/orb-agent:latest run -c /opt/orb/agent.yaml
+#
+# Where you run it matters. Run this agent inside your boundary, next to Diode. It sees what is
+# reachable from inside. For what the internet sees, run nmap from an authorized vantage point
+# outside your perimeter and import the XML with kit/import/nmap_to_netbox.py. That way nothing on
+# the internet needs a path to Diode. Running orb-agent outside the perimeter means exposing
+# Diode's ingest endpoint: do that only with your ISSO's approval, TLS, and source restrictions.
+
+orb:
+  config_manager:
+    active: local
+  backends:
+    network_discovery:
+    # device_discovery:   # uncomment to also collect interfaces and IPs from edge devices (see below)
+    common:
+      diode:
+        target: grpcs://diode.example.gov:443/diode   # your Diode server. grpcs:// = TLS, which encrypts credentials and results
+        client_id: ${DIODE_CLIENT_ID}
+        client_secret: ${DIODE_CLIENT_SECRET}
+        agent_name: nspm19-internal-01
+        dry_run: true                # flip to false once the dry-run output looks right
+        dry_run_output_dir: /opt/orb
+  policies:
+    network_discovery:
+      nspm19_public_space:
+        config:
+          schedule: "0 2 * * *"      # daily at 02:00. A dynamically maintained inventory needs a recurring scan.
+          timeout: 60                # minutes. Raise it for large ranges.
+          options:
+            emit_scan_metadata: true # keep on: the NSPM-19 "Sync discovered ports" script reads it
+          defaults:
+            description: Found by orb-agent network discovery (NSPM-19)
+            tags: [nspm19-discovered]
+            # vrf: { name: public }    # set if your public addresses live in a VRF in NetBox
+        scope:
+          targets:
+            - 192.0.2.0/24           # EXAMPLE: replace with your agency's public prefixes
+            - 198.51.100.0/24        # EXAMPLE
+          skip_host: true            # don't rely on ping. Many internet-facing hosts drop ICMP.
+          top_ports: 1000
+          max_retries: 1
+          # For OT-heavy ranges, list TCP ports explicitly and keep timing gentle:
+          # ports: [21, 22, 23, 80, 102, 443, 502, 1911, 2404, 3389, 20000, 44818]
+          # timing: 2
+
+      nspm19_public_space_udp:      # the TCP policy above can't see UDP services like SNMP or BACnet
+        config:
+          schedule: "0 4 * * *"
+          timeout: 60
+          options:
+            emit_scan_metadata: true
+          defaults:
+            description: Found by orb-agent network discovery (NSPM-19)
+            tags: [nspm19-discovered]
+        scope:
+          targets:
+            - 192.0.2.0/24           # EXAMPLE: same ranges as above
+            - 198.51.100.0/24        # EXAMPLE
+          scan_types: [udp]
+          ports: [69, 161, 623, 47808]   # TFTP, SNMP, IPMI, BACnet
+          skip_host: true
+          max_retries: 1
+
+    # device_discovery:
+    #   nspm19_edge_devices:
+    #     config:
+    #       schedule: "30 2 * * *"
+    #       defaults:
+    #         site: Example Agency HQ
+    #     scope:
+    #       - driver: ios              # NAPALM driver: ios, eos, junos, nxos, ...
+    #         hostname: 10.0.0.1       # management address, reached from inside
+    #         username: netbox-ro
+    #         password: ${EDGE_DEVICE_PASSWORD}

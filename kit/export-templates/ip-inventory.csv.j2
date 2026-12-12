@@ -1,0 +1,7 @@
+{#- NSPM-19 toolkit: IP-level inventory export. SPDX-License-Identifier: Apache-2.0 -#}
+{%- macro q(v) %}"{{ (v if v is not none else '')|string|replace('"', '""') }}"{% endmacro -%}
+address,dns_name,status,vrf,assigned_to,system_id,exposure,exposure_justification,exposure_reviewed,observed_ports,last_observed,risk,remediation_status,tags
+{% for ip in queryset -%}
+{%- set parent = ip.assigned_object.parent_object if ip.assigned_object else none -%}
+{{ q(ip.address) }},{{ q(ip.dns_name) }},{{ q(ip.status) }},{{ q(ip.vrf) }},{{ q(parent) }},{{ q(ip.cf.nspm19_system_id) }},{{ q(ip.cf.nspm19_exposure) }},{{ q(ip.cf.nspm19_exposure_justification) }},{{ q(ip.cf.nspm19_exposure_reviewed) }},{{ q((ip.cf.nspm19_observed_ports or [])|join(' ')) }},{{ q(ip.cf.nspm19_last_observed) }},{{ q(ip.cf.nspm19_risk) }},{{ q(ip.cf.nspm19_remediation_status) }},{{ q(ip.tags.all()|join(' ')) }}
+{% endfor %}

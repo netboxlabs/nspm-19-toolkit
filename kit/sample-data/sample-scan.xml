@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional nmap output for testing nmap_to_netbox.py. RFC 5737 documentation addresses only. -->
+<nmaprun scanner="nmap" args="nmap -sS -Pn --top-ports 1000 -oX sample-scan.xml 192.0.2.0/24" start="1797076800" version="7.95" xmloutputversion="1.05">
+  <scaninfo type="syn" protocol="tcp" numservices="1000" services="1-1000"/>
+  <host starttime="1797076800" endtime="1797076900">
+    <status state="up" reason="syn-ack"/>
+    <address addr="192.0.2.1" addrtype="ipv4"/>
+    <hostnames><hostname name="edge-01.example.gov" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+    </ports>
+  </host>
+  <host starttime="1797076800" endtime="1797076910">
+    <status state="up" reason="syn-ack"/>
+    <address addr="192.0.2.150" addrtype="ipv4"/>
+    <hostnames><hostname name="forgotten-test.example.gov" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+      <port protocol="tcp" portid="5432"><state state="open" reason="syn-ack"/><service name="postgresql"/></port>
+      <port protocol="tcp" portid="8080"><state state="filtered" reason="no-response"/><service name="http-proxy"/></port>
+    </ports>
+  </host>
+  <!-- With -Pn every address is reported "up"; this one has nothing open, so the importer skips it. -->
+  <host starttime="1797076800" endtime="1797076920">
+    <status state="up" reason="user-set"/>
+    <address addr="192.0.2.200" addrtype="ipv4"/>
+    <ports><extraports state="filtered" count="1000"/></ports>
+  </host>
+</nmaprun>

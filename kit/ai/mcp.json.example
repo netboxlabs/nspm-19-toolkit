@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "netbox": {
+      "command": "uvx",
+      "args": ["netbox-mcp-server"],
+      "env": {
+        "NETBOX_URL": "https://netbox.example.gov/",
+        "NETBOX_TOKEN": "<read-only API token, scoped to the objects this assistant may see>"
+      }
+    }
+  }
+}
