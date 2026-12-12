@@ -263,6 +263,12 @@ SAVED_FILTERS = [
         [DEVICE],
         {"cf_nspm19_remediation_status": ["open", "in-progress"]},
     ),
+    (
+        "NSPM-19: open remediation items (virtual machines)",
+        "nspm19-open-remediation-vms",
+        [VM],
+        {"cf_nspm19_remediation_status": ["open", "in-progress"]},
+    ),
 ]
 
 TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "export-templates"
@@ -274,6 +280,14 @@ EXPORT_TEMPLATES = [
         "text/plain",
         "txt",
         "Plain list of addresses for nmap -iL, OpenVAS/Greenbone, Nessus, or other scanners.",
+    ),
+    (
+        "NSPM-19 scan ranges (one prefix per line)",
+        [PREFIX],
+        "scan-ranges.j2",
+        "text/plain",
+        "txt",
+        "Plain list of prefixes for nmap -iL. Filter prefixes by the nspm19-agency-public tag first.",
     ),
     (
         "NSPM-19 internet-facing inventory (CSV)",

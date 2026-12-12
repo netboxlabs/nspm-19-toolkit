@@ -9,6 +9,8 @@ NSPM-19 gives each federal civilian agency a series of deadlines over twelve mon
 
 Section 2 directs "each Federal civilian agency, as defined in section 7(a) of this memorandum." Section 7(a) uses the definition of "agency" in 44 U.S.C. 3502(1), "excepting the military departments." Under sec. 8(b), actions concerning national security systems "shall be carried out consistent with National Security Presidential Memorandum 12" (NSPM-12). Agencies take the sec. 2(a) actions "using SI models and SI-enabled tools as authorized, appropriate, and effective."
 
+This toolkit is aimed at unclassified systems. Don't put classified information in an unclassified NetBox. Whether, and where, national security systems are inventoried for NSPM-19 is a decision for your Action Officer and security officials.
+
 ## Get NetBox running
 
 Recommended in the first week
@@ -71,7 +73,7 @@ The memo doesn't define "internet-facing." We use: reachable from the public int
 **How the toolkit helps.** It works in three steps:
 
 1. **Declare** your public address space as tagged prefixes.
-2. **Load** what you already know, then **discover** the rest with orb-agent (open source, Public Preview) or the kit's nmap importer, which can also take scans run from outside your perimeter. Script 0 copies what discovery finds into the inventory.
+2. **Load** what you already know, then **discover** the rest. The kit's nmap importer loads scans, including scans run from outside your perimeter. orb-agent (open source, Public Preview) adds recurring discovery, and script 0 copies what it finds into the inventory.
 3. **Reconcile.** Script 1 lists every gap: unclassified exposure, no owning system, no IT or OT designation, no justification, or a stale review.
 
 To keep the inventory current after day 30, see [Keeping it dynamic](keeping-it-dynamic.md).
@@ -97,7 +99,7 @@ Due February 9, 2027
 
 **Playbook:** [Day 60: High-impact systems](playbook/day-60-high-impact-systems.md)
 
-## Day 60: Scope and run deeper scans of high-impact systems
+## Day 60: Deeper scans of high-impact systems
 
 Due February 9, 2027
 { .subtitle }
@@ -238,20 +240,34 @@ Due no later than December 11, 2027
 
 **Memo:** sec. 2(a)
 
-**What the memo asks.** The sec. 2(a) actions are taken "using SI models and SI-enabled tools as authorized, appropriate, and effective." The memo doesn't define "SI." We take it to mean AI models and tools your agency has authorized.
+**What the memo asks.** The sec. 2(a) actions are taken "using SI models and SI-enabled tools as authorized, appropriate, and effective." The memo expands "SI" as "Super Intelligence" (sec. 1), but it doesn't say which tools qualify. We take it to include the AI models and tools your agency has authorized. As we read it, the qualifier "as authorized, appropriate, and effective" leaves the choice of tools to your agency.
 
 **How the toolkit helps.** The open source NetBox MCP Server gives an authorized AI assistant read-only access to the inventory. The kit includes prompts mapped to each memo task. See [Putting authorized AI to work](authorized-ai.md).
 
 ## Other sections, for context
 
-Sections 3 through 5 assign work mainly to the NCD, DHS and CISA, the Assistant to the President for Homeland Security, and other officials. That work covers:
+Sections 3 through 5 assign work mainly to the NCD, DHS and CISA, the Assistant to the President and Homeland Security Advisor, and other officials. That work covers:
 
 - critical infrastructure collaboration and outreach
 - funding conditions
-- a plan for "replacing or securing through a Zero Trust architecture IT and OT systems that cannot be adequately secured through conventional patching" (sec. 3(d))
+- a plan for "replacing or securing through a Zero Trust architecture IT and OT systems that cannot be adequately secured through conventional patching or other practicable mitigations" (sec. 3(d))
 - incident reporting and response playbooks (sec. 4)
 - enforcement discretion for good-faith reporting (sec. 5)
 
 An agency's inventory and end-of-life data will likely inform several of these efforts, especially sec. 3(d).
 
 For how this work lines up with existing CISA directives and NIST standards, see [Related federal guidance](related-guidance.md).
+
+## Terms used in this guide
+
+- **Action Officer:** the senior official each agency designates under sec. 6(b). The agency's summaries go through them.
+- **CDM:** CISA's Continuous Diagnostics and Mitigation program.
+- **CUI:** controlled unclassified information.
+- **Diode:** NetBox Labs' ingestion service. It carries orb-agent's discovery results into NetBox. It's free to use under the NetBox Limited Use License.
+- **FIPS 199 / FIPS 200:** the NIST standards for categorizing federal information systems (low, moderate, or high impact) and their minimum security requirements.
+- **FISMA system:** an information system in your agency's FISMA inventory, with its own authorization boundary.
+- **ISSO:** information system security officer.
+- **NCD:** the National Cyber Director.
+- **NSC/HSC:** the National Security Council and Homeland Security Council.
+- **orb-agent:** NetBox Labs' open source discovery agent (Public Preview).
+- **SI:** "Super Intelligence," the memo's term for advanced AI (sec. 1).

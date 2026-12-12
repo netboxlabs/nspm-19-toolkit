@@ -21,4 +21,4 @@ python3 load_sample_data.py
 python3 ../import/nmap_to_netbox.py sample-scan.xml
 ```
 
-Then upload `../scripts/nspm19.py`. Run **0. Sync discovered ports** with "Commit changes" checked, then run reports 1 through 6.
+Then upload `../scripts/nspm19.py`. Run **0. Sync discovered ports** with "Commit changes" checked, then run scripts 1 through 6.

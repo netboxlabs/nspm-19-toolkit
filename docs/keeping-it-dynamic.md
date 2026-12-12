@@ -7,7 +7,7 @@ Sec. 2(a)(i) asks for a "dynamically maintained" inventory. A snapshot taken on 
 1. **Discover on a schedule.** orb-agent (Public Preview) policies take a cron `schedule`. Daily is a good default for public space. If you use nmap, schedule the scan and the [importer](https://github.com/netboxlabs/nspm-19-toolkit/blob/main/kit/import/nmap_to_netbox.py) together. CISA BOD 23-01 already requires automated asset discovery every 7 days, so a daily run comfortably exceeds it.
 2. **Sync after each run.** Schedule script **0. Sync discovered ports** in NetBox to run shortly after discovery. NetBox scripts can repeat on an interval.
 3. **Triage what's new.** New, unclassified public addresses come in as `unknown` exposure. The saved filter **NSPM-19: IP addresses with unknown exposure** is the team's daily queue.
-4. **Review on a cadence.** Report 1 flags exposure reviews older than your threshold (90 days by default). Owners confirm, then update **Exposure last reviewed**.
+4. **Review on a cadence.** Script 1 flags exposure reviews older than your threshold (90 days by default). Owners confirm, then update **Exposure last reviewed**.
 5. **Report on a cadence.** Schedule script 6 weekly, so progress is visible without anyone assembling it by hand.
 
 ## Close the loop with change processes
@@ -16,7 +16,7 @@ Discovery catches what change management missed. Better still, make sure changes
 
 - **Firewall and NAT change requests:** require the change ticket to reference the NetBox IP address or service, and to update its exposure and justification fields.
 - **New cloud accounts and public IPs:** add a step to your cloud onboarding: declare the range in NetBox and tag it `nspm19-agency-public`.
-- **Decommissioning:** set the device or VM status to `decommissioning` or `offline`, and the asset-level reports (2, 4, 5) drop it from scope. Release or delete its public addresses too. Report 1 keeps checking every address in declared public space, because an address can stay live after its asset is gone.
+- **Decommissioning:** set the device or VM status to `decommissioning` or `offline`, and the asset-level scripts (2, 4, 5, and 6) drop it from scope. Release or delete its public addresses too. Script 1 keeps checking every address in declared public space, because an address can stay live after its asset is gone.
 
 ## Get notified
 

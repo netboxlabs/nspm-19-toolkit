@@ -1,0 +1,3 @@
+{#- NSPM-19 toolkit: one prefix per line, suitable for `nmap -iL`. Filter the prefix list by the tag "nspm19-agency-public" first. SPDX-License-Identifier: Apache-2.0 -#}
+{% for p in queryset %}{{ p.prefix }}
+{% endfor %}

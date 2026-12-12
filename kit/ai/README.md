@@ -21,18 +21,7 @@ The assistant sees whatever the token can see, and anything the model reads leav
 
 ## Prompts mapped to the memo
 
-These work with any MCP-capable assistant connected to a NetBox that the NSPM-19 bootstrap has prepared.
-
-| Memo | Prompt |
-| --- | --- |
-| 2(a)(i) | "List every IP address where the custom field nspm19_exposure is internet-facing or unknown. Group them by FISMA system ID (nspm19_system_id), and flag any that aren't assigned to a device or VM." |
-| 2(a)(i) | "Which IP addresses tagged nspm19-discovered have no nspm19_exposure value? For each, tell me what else is in the same /24." |
-| 2(a)(ii)(C) | "Find internet-facing IP addresses whose nspm19_observed_ports include tcp/23, tcp/3389, tcp/445, tcp/502, or udp/161. For each one, show the device, its role, and the exposure justification." |
-| 2(a)(v) | "Which devices and VMs with nspm19_exposure internet-facing have no nspm19_fips199_impact set? Suggest which ones look high-impact from their names, roles, and system IDs, and explain why. I'll make the final call." |
-| 2(a)(iii) | "List devices whose device type or platform has an nspm19_eol_date before 2027-12-11, sorted by date. Show their exposure and replacement target." |
-| 2(a)(ix) | "Summarize what changed in the last 7 days to objects with NSPM-19 custom fields, using the change log. Who changed exposure or remediation status, and on which assets?" |
-
-Treat the answers as leads. Check anything the model tells you against NetBox before you act on it or report it.
+The guide's [Putting authorized AI to work](../../docs/authorized-ai.md#prompts-mapped-to-the-memo) page has example prompts for each memo task. They work with any MCP-capable assistant connected to a NetBox that the NSPM-19 bootstrap has prepared. Treat the answers as leads, and check anything the model tells you against NetBox before you act on it or report it.
 
 ## Agent Skills
 

@@ -64,13 +64,19 @@ All objects are prefixed `nspm19` or `NSPM-19`, and the bootstrap never deletes 
 | Replacement target date | Devices, VMs | Your end-of-life roadmap |
 | Observed open ports / Last observed by discovery | IPs | Written by discovery |
 
-**Saved filters:** internet-facing IPs, unknown-exposure IPs, high-impact devices and VMs, and open remediation items.
+**Saved filters:** internet-facing IPs, unknown-exposure IPs, high-impact devices and VMs, and open remediation items on devices and VMs.
 
-**Export templates:** scanner target list (one address per line), IP inventory CSV, and asset inventory CSV.
+**Export templates:** scan ranges for nmap (one prefix per line), scanner target list (one address per line), IP inventory CSV, and asset inventory CSV.
 
 ## Scripts
 
-Upload [`scripts/nspm19.py`](scripts/nspm19.py) once. It appears as the module **NSPM-19 Toolkit**. Every report can run on demand or on a schedule, and the scripts write CSV or Markdown output that you can download.
+Upload [`scripts/nspm19.py`](scripts/nspm19.py) once. It appears as the module **NSPM-19 Toolkit**. Every script can run on demand or on a schedule, and scripts 1 to 6 write CSV or Markdown output that you can download.
+
+How the scripts read the inventory:
+
+- A device or VM counts as internet-facing if it, or any of its IP addresses, is marked internet-facing.
+- A public address with no interface of its own belongs to the device or VM of its **NAT (inside)** address.
+- Script 1 shows each address's owner from NetBox's Owner field (NetBox 4.5 and later), or its device's or VM's owner.
 
 | Script | Writes to NetBox? | Output |
 | --- | --- | --- |
@@ -84,7 +90,7 @@ Upload [`scripts/nspm19.py`](scripts/nspm19.py) once. It appears as the module *
 
 ## Requirements and limits
 
-- NetBox 4.4 or later. Tested on NetBox 4.7.7 (netbox-docker 5.1.2), and the host-side tools on Python 3.14.
+- NetBox 4.4 or later. Tested on NetBox 4.7.7 (netbox-docker 5.1.2), and the host-side tools on Python 3.14. Versions 4.4 to 4.6 are supported by design but not yet tested.
 - The bootstrap, importer, and sample loader need Python 3.10+ and `requests`. The scripts run inside NetBox.
 - NetBox is the inventory and system of record. It is not a vulnerability scanner. The kit scopes your scanners, records what they find, and reports on it. Keep using the scanners and CDM tools your agency already runs.
 - The reports reflect what is recorded in NetBox. They draft the memo's deliverables, but they don't replace your agency's judgment, risk assessment, or review.

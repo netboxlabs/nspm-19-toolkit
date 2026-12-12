@@ -1,22 +1,22 @@
 # NSPM-19 agency checklist
 
-*For the Action Officer. Dates were computed from the memo date of December 11, 2026, so confirm them with your counsel.*
+*For the Action Officer. Dates were computed from the memo date of December 11, 2026, so confirm them with your counsel. Items marked "(recommended)" are NetBox Labs suggestions, not memo requirements.*
 
 [Download the PDF](assets/nspm-19-checklist.pdf){ .md-button .no-print }
 
 ## By Dec 26, 2026 (day 15)
 
 - [ ] Senior official designated as Action Officer and identified to the NCD and NSC/HSC staff (6(b))
-- [ ] Working team named: network, cloud, OT and facilities, SecOps, system owners
-- [ ] Inventory platform running inside the authorization boundary, with the ISSO's agreement on handling (2(b)). Already have NetBox? Use it.
+- [ ] Working team named: network, cloud, OT and facilities, SecOps, system owners (recommended)
+- [ ] Inventory platform running inside the authorization boundary, with the ISSO's agreement on handling (2(b)). Already have NetBox? Use it. (recommended)
 
 ## By Jan 10, 2027 (day 30): internet-facing inventory (2(a)(i))
 
 - [ ] All registered and cloud public address space declared
-- [ ] Known sources loaded: NAT and VIP tables, public DNS, CMDB, cloud inventories
-- [ ] Automated discovery running on a schedule, including from outside the perimeter
+- [ ] Known sources loaded: NAT and VIP tables, public DNS, CMDB, cloud inventories (recommended)
+- [ ] Automated discovery in use where appropriate, with recurring scans that include an outside-in view
 - [ ] Every internet-facing address linked to an asset, a FISMA system, and an owner, with IT or OT marked
-- [ ] Inventory creation date recorded (on our reading, it starts the 2(a)(vi) clock)
+- [ ] Inventory creation date recorded (on our reading, it starts the 2(a)(vi) clock) (recommended)
 
 ## By Feb 9, 2027 (day 60)
 

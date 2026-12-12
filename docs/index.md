@@ -42,16 +42,16 @@ Deadlines run from the memo's date, December 11, 2026.
 !!! note "About these dates"
     NetBox Labs computed these calendar dates from the memo's day counts. Confirm them with your agency's Action Officer and counsel, and watch for implementing guidance.
 
-## Start today: the first 48 hours
+## Start today
 
 1. **Stand up NetBox** inside your authorization boundary ([Get NetBox running](playbook/get-netbox-running.md)). If your agency already runs NetBox, use it.
-2. **Run the bootstrap.** One command adds the NSPM-19 fields, tags, saved filters, and export templates. It never deletes anything, and it leaves your own settings alone unless you ask it to overwrite them.
+2. **Prepare NetBox** ([details](playbook/prepare-netbox.md)). One command adds the NSPM-19 fields, tags, saved filters, and export templates. It never deletes anything, and it leaves your own settings alone unless you ask it to overwrite them.
 3. **Declare your public address space.** Record your agency's registered public prefixes in NetBox and tag them `nspm19-agency-public`. Everything else is measured against them.
 4. **Load what you already know:** spreadsheets, CMDB exports, firewall NAT tables, DNS zones, and cloud public IPs, through CSV import or the API.
-5. **Turn on automated discovery** with orb-agent (open source, Public Preview), or load the nmap scans you already run.
-6. **Run report 1, "Internet-facing inventory and gaps."** It tells you what's missing. Work the list.
+5. **Turn on automated discovery.** Import nmap scans, including from outside your perimeter, and add orb-agent (open source, Public Preview) for recurring discovery.
+6. **Run script 1, "Internet-facing inventory and gaps."** It tells you what's missing. Work the list.
 
-The [Day 30 playbook](playbook/day-30-internet-facing-inventory.md) walks through each step.
+The [Day 30 playbook](playbook/day-30-internet-facing-inventory.md) walks through each step and suggests a week-by-week schedule.
 
 ## Principles behind this toolkit
 

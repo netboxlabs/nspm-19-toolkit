@@ -10,16 +10,18 @@ The plan is mostly already built. Script **4. Deep vulnerability scan scope** pu
 
 1. Run script 4 with **All phases** and **Markdown report**. The phase counts tell you how much scanning capacity you need.
 2. Plan phase 3 first. Internet-facing systems carry the most exposure.
-3. Break phase 4 into monthly batches, by system or by site. Run script 4 each month with **only due** checked to get that month's target list.
+3. Break phase 4 into monthly batches. Run script 4 with **CSV** output, which includes each asset's site and system ID, and split the rows by site or by system. Feed each month's batch to your scanner.
 4. Write the plan down, because sec. 2(a)(ix) asks for "completed or planned corrective actions." A short memo listing phases, batch dates, and owners is enough.
+
+Script 4 targets addresses. A device or VM with no IP address recorded can't be targeted, so the script lists it as a warning in its log instead. Add its addresses, or scan it some other way and record the date.
 
 ## Track progress
 
-Report 6, the status summary, shows "Other assets scanned in the last N days." Run it on a schedule, monthly or weekly, to watch coverage climb toward 100% before day 180.
+Script 6, the status summary, shows "Other assets scanned in the last N days." Run it on a schedule, monthly or weekly, to watch coverage climb toward 100% before day 180.
 
 ## Don't lose new assets
 
-Your inventory keeps changing while you work through the plan. Anything discovered after day 30 lands in report 1 as a gap. Once it's classified, it joins the right scan phase automatically. That's the payoff of a dynamically maintained inventory: the plan stays complete without anyone rebuilding the target list.
+Your inventory keeps changing while you work through the plan. Anything discovered after day 30 shows up in script 1's gap list. Once it's classified, it joins the right scan phase automatically. That's the payoff of a dynamically maintained inventory: the plan stays complete without anyone rebuilding the target list.
 
 ## Completion criteria
 

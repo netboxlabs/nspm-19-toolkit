@@ -25,16 +25,9 @@ The first start runs database migrations and can take several minutes.
 
 Follow the [NetBox installation guide](https://netboxlabs.com/docs/netbox/installation/) (PostgreSQL, Redis, gunicorn, and nginx). Many agencies standardize on RHEL or a RHEL-compatible OS with FIPS mode on and SELinux enforcing. Before you go to production, test NetBox and its web server, database, and Redis connections on your agency's approved baseline image with FIPS mode on.
 
-## Hardening checklist
+## Hardening
 
-- [ ] Host inside your authorization boundary, on an internal network. NetBox itself should not be internet-facing.
-- [ ] TLS everywhere: browser to proxy, NetBox to PostgreSQL and Redis where they run on separate hosts.
-- [ ] Single sign-on through your identity provider. NetBox supports SSO with Okta, Entra ID, and others through python-social-auth ([docs](https://netboxlabs.com/docs/netbox/administration/authentication/overview/)), plus LDAP.
-- [ ] Least-privilege permissions. Give discovery, reporting, and AI integrations their own read-only or narrowly scoped API tokens.
-- [ ] Keep the change log on (it is by default). It records who changed what and when, which you'll want for audit evidence.
-- [ ] Back up PostgreSQL on a schedule, and test the restore.
-- [ ] Patch NetBox, its OS, and its Python dependencies on your normal cycle, and subscribe to [NetBox releases](https://github.com/netbox-community/netbox/releases).
-- [ ] Mark exports and reports per your agency's CUI program before you share them.
+Before you load real data, work through the [hardening checklist](../../docs/playbook/get-netbox-running.md#hardening-checklist) in the guide. It covers network placement, TLS, SSO, least privilege, change logging, backups, patching, and marking.
 
 ## Optional: Diode for automated discovery
 

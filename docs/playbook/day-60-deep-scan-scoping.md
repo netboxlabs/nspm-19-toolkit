@@ -6,6 +6,9 @@
 
 NetBox doesn't scan. Your scanners do that: CDM tools, Tenable, Greenbone/OpenVAS, Nuclei, or whatever your agency uses. NetBox handles the two things scanners can't do alone. It decides **what to scan and in what order**, from an inventory that's actually current, and it keeps the **results with the asset**, so findings can be ranked "in the particular context of the affected systems."
 
+!!! note "Sec. 2(a)(vii) comes due before sec. 2(a)(vi)"
+    Sec. 2(a)(vii) asks you to draw on the high-impact identification in (a)(v) and the risk assessments in (a)(vi). But (vii) is due at day 60, and on our reading (vi) is due 60 days after the inventory, around day 90. We suggest scoping the scans from the (a)(v) identification first, then refining the ranking as (a)(vi) assessments come in.
+
 ## Set the parameters
 
 Write them down. We expect your sec. 2(a)(ix) summary to draw on them.
@@ -14,7 +17,7 @@ Write them down. We expect your sec. 2(a)(ix) summary to draw on them.
 | --- | --- |
 | Scope | Every address of every high-impact system, internal and external |
 | Depth | Authenticated scans where credentials are available, plus configuration and software inventory analysis ("artifacts") |
-| Frequency | At least every 14 days, matching BOD 23-01's vulnerability enumeration cycle. Deeper, authenticated scans of high-impact systems may run more often. |
+| Frequency | Every 14 days is a reasonable baseline. It matches the vulnerability enumeration cycle many agencies already run under BOD 23-01. |
 | Validation | A person confirms each critical or high finding before it counts |
 | Ranking | Severity combined with exposure, impact, and known exploitation |
 

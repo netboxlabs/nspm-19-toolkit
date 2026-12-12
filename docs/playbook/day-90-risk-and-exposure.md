@@ -8,7 +8,7 @@ Day 60 covered high-impact systems. As we read sec. 2(a)(ii), the 90-day deadlin
 
 ## Assess every internet-facing system
 
-Use the same fields as for high-impact systems: **Risk rating**, **Remediation status**, and **Controls**. The saved filter **NSPM-19: internet-facing IP addresses** and report 1 list the population. Report 6's "Risk-assessment results" section shows how much of it you've covered.
+Use the same fields as for high-impact systems: **Risk rating**, **Remediation status**, and **Controls**. The saved filter **NSPM-19: internet-facing IP addresses** and script 1 list the population. Script 6's "Risk-assessment results" section shows how much of it you've covered.
 
 ## (C) Remove exposure that isn't operationally necessary
 
@@ -46,7 +46,7 @@ Record compensating controls in **Controls (where remediation is not feasible)**
 ## Completion criteria
 
 - [ ] Every internet-facing asset has a risk rating (the day-90 requirement, as we read it)
-- [ ] Each high-severity finding in report 3 has an owner and a dated plan: exposure removed, or justified with documented controls
+- [ ] Each high-severity finding in script 3 has an owner and a dated plan: exposure removed, or justified with documented controls
 - [ ] Remediation status is current on every assessed asset
 
 **Next:** [Day 180: Everything else](day-180-non-high-impact.md)

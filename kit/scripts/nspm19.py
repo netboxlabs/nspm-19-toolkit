@@ -131,6 +131,35 @@ def parent_of(ip):
     return getattr(assigned, "parent_object", None) if assigned else None
 
 
+HAS_OWNER = any(f.name == "owner" for f in IPAddress._meta.get_fields())  # NetBox 4.5 and later
+
+
+def owner_of(obj, cache=None):
+    """NetBox's native Owner (4.5 and later), or None on older versions or when unset."""
+    if obj is None or not HAS_OWNER or not getattr(obj, "owner_id", None):
+        return None
+    if cache is None:
+        return obj.owner
+    key = (type(obj).__name__, obj.pk)
+    if key not in cache:
+        cache[key] = obj.owner
+    return cache[key]
+
+
+def asset_exposure(obj, addrs):
+    """An asset's exposure: internet-facing if it or any of its addresses is; otherwise its own value, or its addresses'."""
+    own = cf(obj, "nspm19_exposure")
+    values = {cf(ip, "nspm19_exposure") for ip in addrs}
+    if own == "internet-facing" or "internet-facing" in values:
+        return "internet-facing"
+    if own:
+        return own
+    for value in ("unknown", "internal"):
+        if value in values:
+            return value
+    return None
+
+
 def service_mappings(svc) -> list[str]:
     """Protocol/port pairs for a service. NetBox 4.7 stores port_mappings, and earlier versions use protocol/ports."""
     mappings = getattr(svc, "port_mappings", None)
@@ -184,11 +213,24 @@ def _assigned_prefetch():
 
 
 def ip_index():
-    """Map each device or VM to its IP addresses, and each IP to the ports observed or modeled on it."""
+    """Map each device or VM to its IP addresses, and each IP to the ports observed or modeled on it.
+
+    A public address with no interface of its own, whose "NAT (inside)" points to an address on a device or
+    VM, belongs to that device or VM.
+    """
     by_parent = defaultdict(list)
-    ips = list(IPAddress.objects.prefetch_related(_assigned_prefetch(), "tags"))
+    parents = {}
+    qs = IPAddress.objects.prefetch_related(_assigned_prefetch(), "tags")
+    if HAS_OWNER:
+        qs = qs.select_related("owner")
+    ips = list(qs)
+    by_pk = {ip.pk: ip for ip in ips}
     for ip in ips:
-        parent = parent_of(ip)
+        parents[ip.pk] = parent_of(ip)
+    for ip in ips:
+        if parents[ip.pk] is None and ip.nat_inside_id in by_pk:
+            parents[ip.pk] = parents[ip.nat_inside_id]
+        parent = parents[ip.pk]
         if parent is not None:
             by_parent[(kind(parent), parent.pk)].append(ip)
     ports = defaultdict(set)
@@ -199,7 +241,7 @@ def ip_index():
     for svc in Service.objects.exclude(description=SERVICE_MARK).prefetch_related("ipaddresses"):
         for ip in svc.ipaddresses.all():
             ports[ip.pk].update(service_mappings(svc))
-    return ips, by_parent, ports
+    return ips, by_parent, ports, parents
 
 
 def to_csv(rows: list[dict]) -> str:
@@ -247,13 +289,14 @@ def header(title, provision):
 
 def analyze_inventory(review_max_age_days: int):
     prefixes = public_prefixes()
-    ips, _by_parent, ports = ip_index()
+    ips, _by_parent, ports, parents = ip_index()
     public_ids = set(IPAddress.objects.filter(public_space_q(prefixes)).values_list("pk", flat=True))
     stale_before = date.today() - timedelta(days=review_max_age_days)
+    owner_cache = {}
     rows = []
     for ip in ips:
         exposure = cf(ip, "nspm19_exposure")
-        parent = parent_of(ip)
+        parent = parents[ip.pk]
         parent_exposure = cf(parent, "nspm19_exposure") if parent else None
         in_public = ip.pk in public_ids
         is_primary_of_facing = parent_exposure == "internet-facing" and ip.pk in (
@@ -276,6 +319,7 @@ def analyze_inventory(review_max_age_days: int):
         reviewed = as_date(cf(ip, "nspm19_exposure_reviewed")) or (
             as_date(cf(parent, "nspm19_exposure_reviewed")) if parent else None
         )
+        owner = owner_of(ip) or owner_of(parent, owner_cache)
         gaps = []
         if effective is None:
             gaps.append("exposure not classified")
@@ -303,6 +347,7 @@ def analyze_inventory(review_max_age_days: int):
                 "dns_name": ip.dns_name,
                 "assigned_to": obj_label(parent),
                 "system_id": system_id or "",
+                "owner": obj_label(owner),
                 "it_ot": (cf(parent, "nspm19_it_ot") if parent else "") or "",
                 "exposure": effective or "",
                 "justification": justification or "",
@@ -313,6 +358,7 @@ def analyze_inventory(review_max_age_days: int):
                 "in_declared_space": "yes" if in_public else "no",
                 "gaps": "; ".join(gaps),
                 "_ip": ip,
+                "_parent": parent,
             }
         )
     return prefixes, rows
@@ -335,10 +381,11 @@ def effective_eol(obj):
 def analyze_eol(horizon_months: int, deadline: date):
     today = date.today()
     horizon = today + timedelta(days=round(horizon_months * 30.44))
+    _ips, by_parent, _ports, _parents = ip_index()
     roadmap, unknown = [], []
     for obj in assets():
         eol, source = effective_eol(obj)
-        exposure = cf(obj, "nspm19_exposure")
+        exposure = asset_exposure(obj, by_parent.get((kind(obj), obj.pk), []))
         impact = cf(obj, "nspm19_fips199_impact")
         if eol is None:
             if exposure == "internet-facing" or impact == "high":
@@ -521,7 +568,7 @@ class InternetFacingInventory(Script):
         name = "1. Internet-facing inventory and gaps"
         description = (
             "NSPM-19 sec. 2(a)(i). Lists every address in declared public space or marked "
-            "internet-facing, with owner, exposure, observed ports, and inventory gaps."
+            "internet-facing, with its device or VM, system ID, owner, exposure, observed ports, and inventory gaps."
         )
         commit_default = False
         scheduling_enabled = True
@@ -541,7 +588,7 @@ class InternetFacingInventory(Script):
         for r in rows:
             if r["gaps"]:
                 self.log_warning(f"{r['address']}: {r['gaps']}", r["_ip"])
-        clean = [{k: v for k, v in r.items() if k != "_ip"} for r in rows]
+        clean = [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
         if data["output_format"] == "csv":
             return to_csv(clean)
         return self._markdown(prefixes, clean)
@@ -601,6 +648,7 @@ class HighImpactRegister(Script):
 
     def run(self, data, commit):
         all_assets = assets()
+        _ips, by_parent, _ports, _parents = ip_index()
         high = []
         uncategorized = []
         systems = defaultdict(set)
@@ -614,7 +662,7 @@ class HighImpactRegister(Script):
                 "type": kind(obj),
                 "system_id": sid or "",
                 "it_ot": cf(obj, "nspm19_it_ot") or "",
-                "exposure": cf(obj, "nspm19_exposure") or "",
+                "exposure": asset_exposure(obj, by_parent.get((kind(obj), obj.pk), [])) or "",
                 "risk": cf(obj, "nspm19_risk") or "",
                 "remediation_status": cf(obj, "nspm19_remediation_status") or "",
                 "last_vuln_scan": cf(obj, "nspm19_last_vuln_scan") or "",
@@ -696,8 +744,7 @@ class ExposureReview(Script):
         for r in rows:
             if r["exposure"] == "internal":
                 continue
-            ip = r["_ip"]
-            parent = parent_of(ip)
+            parent = r["_parent"]
             ports = r["ports"].split() if r["ports"] else []
             is_net_device = isinstance(parent, Device) and parent.role_id in net_roles
 
@@ -802,14 +849,13 @@ class DeepScanScope(Script):
     )
 
     def run(self, data, commit):
-        _ips, by_parent, _ports = ip_index()
+        _ips, by_parent, _ports, _parents = ip_index()
         due_before = date.today() - timedelta(days=data["rescan_after_days"])
         rows = []
         for obj in assets():
             impact = cf(obj, "nspm19_fips199_impact")
-            exposure = cf(obj, "nspm19_exposure")
             addrs = by_parent.get((kind(obj), obj.pk), [])
-            facing = exposure == "internet-facing" or any(cf(i, "nspm19_exposure") == "internet-facing" for i in addrs)
+            facing = asset_exposure(obj, addrs) == "internet-facing"
             phase = 1 if impact == "high" and facing else 2 if impact == "high" else 3 if facing else 4
             last = as_date(cf(obj, "nspm19_last_vuln_scan"))
             due = last is None or last < due_before
@@ -823,6 +869,7 @@ class DeepScanScope(Script):
                         "address": str(ip.address.ip),
                         "asset": str(obj),
                         "type": kind(obj),
+                        "site": obj_label(obj.site),
                         "system_id": cf(obj, "nspm19_system_id") or "",
                         "fips199_impact": impact or "",
                         "internet_facing": "yes" if facing else "",
@@ -946,7 +993,10 @@ class StatusSummary(Script):
         prefixes, inv = analyze_inventory(data["review_max_age_days"])
         roadmap, eol_unknown = analyze_eol(12, EOL_ROADMAP_DEADLINE)
         all_assets = assets()
-        facing_assets = [a for a in all_assets if cf(a, "nspm19_exposure") == "internet-facing"]
+        _ips, by_parent, _ports, _parents = ip_index()
+        facing_assets = [
+            a for a in all_assets if asset_exposure(a, by_parent.get((kind(a), a.pk), [])) == "internet-facing"
+        ]
         high = [a for a in all_assets if cf(a, "nspm19_fips199_impact") == "high"]
         stale = today - timedelta(days=data["rescan_after_days"])
 
