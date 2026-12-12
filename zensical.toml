@@ -14,10 +14,10 @@ extra_css = ["stylesheets/extra.css"]
 
 nav = [
   { "Overview" = "index.md" },
-  { "The memo at a glance" = "memo-at-a-glance.md" },
-  { "Requirements matrix" = "requirements-matrix.md" },
+  { "The plan at a glance" = "plan-at-a-glance.md" },
   { "Playbook" = [
-    { "Day 15: Action Officer and setup" = "playbook/day-15-action-officer.md" },
+    { "Day 0: Get NetBox running" = "playbook/day-0-netbox.md" },
+    { "Day 15: Action Officer and toolkit setup" = "playbook/day-15-action-officer.md" },
     { "Day 30: Internet-facing inventory" = "playbook/day-30-internet-facing-inventory.md" },
     { "Day 60: High-impact systems" = "playbook/day-60-high-impact-systems.md" },
     { "Day 60: Deep scan scoping" = "playbook/day-60-deep-scan-scoping.md" },
@@ -28,10 +28,9 @@ nav = [
   ] },
   { "Keeping it dynamic" = "keeping-it-dynamic.md" },
   { "Putting authorized AI to work" = "authorized-ai.md" },
-  { "Secure deployment" = "secure-deployment.md" },
   { "Related federal guidance" = "related-guidance.md" },
   { "Printable checklist" = "checklist.md" },
-  { "Beyond the deadline" = "beyond-the-deadline.md" },
+  { "Next steps with NetBox Labs" = "next-steps.md" },
 ]
 
 [project.theme]

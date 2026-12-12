@@ -40,4 +40,4 @@ Treat the answers as leads. Check anything the model tells you against NetBox be
 
 ## When you need more
 
-The open source MCP server is read-only by design. For commercial options, see [Beyond the deadline](../../docs/beyond-the-deadline.md).
+The open source MCP server is read-only by design. For commercial options, see [Next steps with NetBox Labs](../../docs/next-steps.md).

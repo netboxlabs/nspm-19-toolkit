@@ -34,7 +34,7 @@ For each asset, set a **Replacement target date** and track the work with **Reme
 
 The memo makes the roadmap "subject to the availability of appropriations." Export the roadmap as CSV, and add unit counts and replacement costs per model. Because the inventory links each asset to its system and owner, the budget request can show exactly which mission systems depend on each replacement.
 
-## Done when
+## Completion criteria
 
 - [ ] Every device type and platform in use has a lifecycle date, or a note saying none is published
 - [ ] Every end-of-life asset has a replacement target date on or before December 11, 2027. Where appropriations or operations prevent that, document the constraint and the controls in place, and raise it through your Action Officer.

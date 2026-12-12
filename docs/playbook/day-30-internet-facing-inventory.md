@@ -80,7 +80,7 @@ Use the saved filter **NSPM-19: IP addresses with unknown exposure** as the team
 
 At day 30, export the inventory (the **NSPM-19 internet-facing inventory (CSV)** export template, with the internet-facing filter applied) and record the date. On our reading, the sec. 2(a)(vi) clock runs from inventory creation; confirm with your counsel. Then keep the inventory dynamic. See [Keeping it dynamic](../keeping-it-dynamic.md).
 
-## Done when
+## Completion criteria
 
 - [ ] All public address space is declared and tagged
 - [ ] Discovery runs on a schedule (or recurring nmap scans are imported)

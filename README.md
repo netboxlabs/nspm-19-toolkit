@@ -2,11 +2,11 @@
 
 **A free toolkit to help federal civilian agencies meet NSPM-19's inventory, risk, and end-of-life requirements, using open source [NetBox](https://github.com/netbox-community/netbox).**
 
-NSPM-19 (*Strengthening American Cybersecurity in the Era of Super Intelligence*, December 11, 2026) gives each federal civilian agency **30 days** to "identify and create a dynamically maintained inventory of internet-facing information technology (IT) [...] and operational technology (OT) [...] systems, using automated discovery methods where appropriate" (sec. 2(a)(i)). High-impact system identification, risk assessments, deeper vulnerability scanning, removal of unnecessary internet exposure, and an end-of-life replacement roadmap follow within 12 months.
+[NSPM-19](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/) (*Strengthening American Cybersecurity in the Era of Super Intelligence*, December 11, 2026) gives each federal civilian agency **30 days** to "identify and create a dynamically maintained inventory of internet-facing information technology (IT) [...] and operational technology (OT) [...] systems, using automated discovery methods where appropriate" (sec. 2(a)(i)). High-impact system identification, risk assessments, deeper vulnerability scanning, removal of unnecessary internet exposure, and an end-of-life replacement roadmap follow within 12 months.
 
 This repository contains:
 
-- **[A guide](docs/index.md)**, also published as a website. It covers the memo at a glance, a requirements matrix, and a deadline-by-deadline playbook from day 15 to month 12.
+- **[A guide](docs/index.md)**, also published as a website. It lays out the memo's requirements as a step-by-step plan, with a deadline-by-deadline playbook from day 0 (getting NetBox running) to month 12.
 - **[A working starter kit](kit/README.md)** for NetBox 4.4+ (tested on 4.7):
   - a one-command bootstrap that adds NSPM-19 fields, tags, saved filters, and export templates
   - seven NetBox scripts: discovery sync, inventory and gaps, high-impact register, exposure review, scan scope, end-of-life roadmap, and an Action Officer status summary
@@ -24,7 +24,7 @@ python3 kit/bootstrap/nspm19_bootstrap.py
 # Then upload kit/scripts/nspm19.py in NetBox: Customization > Scripts > Add
 ```
 
-Need NetBox first? See [kit/deploy](kit/deploy/README.md). Start with the [Day 30 playbook](docs/playbook/day-30-internet-facing-inventory.md).
+Need NetBox first? See [Day 0: Get NetBox running](docs/playbook/day-0-netbox.md). For the whole sequence, start with [the plan at a glance](docs/plan-at-a-glance.md).
 
 ## Build the site
 
@@ -45,6 +45,6 @@ zensical build      # static site in ./site
 
 The code is licensed [Apache 2.0](LICENSE) and the written guidance [CC BY 4.0](LICENSE-docs). See [NOTICE](NOTICE). Quotations from NSPM-19 are from a U.S. Government work.
 
-This toolkit is guidance, not legal advice. Using it does not by itself establish compliance with NSPM-19.
+This toolkit reflects NetBox Labs' own reading of NSPM-19. It is guidance, not legal advice or an official interpretation, and using it does not by itself establish compliance with NSPM-19. Your agency's counsel and any implementing guidance take precedence.
 
-Published by [NetBox Labs](https://netboxlabs.com/), the commercial steward of NetBox. When the deadlines have passed and you want help running NetBox for the long term, see [Beyond the deadline](docs/beyond-the-deadline.md).
+Published by [NetBox Labs](https://netboxlabs.com/), the commercial steward of NetBox. When the deadlines have passed and you want help running NetBox for the long term, see [Next steps with NetBox Labs](docs/next-steps.md).

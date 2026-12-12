@@ -41,4 +41,4 @@ Treat the answers as leads, not findings. Verify against NetBox before you act o
 
 ## When you want more
 
-For commercial AI capabilities, such as agents that propose changes for human review, see [Beyond the deadline](beyond-the-deadline.md).
+For commercial AI capabilities, such as agents that propose changes for human review, see [Next steps with NetBox Labs](next-steps.md).

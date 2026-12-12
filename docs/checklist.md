@@ -8,7 +8,7 @@
 
 - [ ] Senior official designated as Action Officer and identified to the NCD and NSC/HSC staff (6(b))
 - [ ] Working team named: network, cloud, OT and facilities, SecOps, system owners
-- [ ] Inventory platform running inside the authorization boundary, with the ISSO's agreement on handling (2(b))
+- [ ] Inventory platform running inside the authorization boundary, with the ISSO's agreement on handling (2(b)). Already have NetBox? Use it.
 
 ## By Jan 10, 2027 (day 30): internet-facing inventory (2(a)(i))
 
@@ -51,4 +51,4 @@
 - [ ] Inventory kept current: scheduled discovery, daily triage of new addresses, periodic exposure reviews
 - [ ] Inventories and assessments marked and protected according to their sensitivity (2(b))
 
-<small>NSPM-19 Compliance Toolkit · netboxlabs.com · CC BY 4.0. This checklist is guidance, not legal advice.</small>
+<small>NSPM-19 Compliance Toolkit · netboxlabs.com · CC BY 4.0. This checklist reflects NetBox Labs' reading of the memo. It is guidance, not legal advice.</small>

@@ -15,7 +15,7 @@ The memo defines high-impact systems by reference to FIPS 200. Under FIPS 199 an
     - **Needs categorization:** internet-facing or unknown-exposure assets with no FIPS 199 impact yet. Each one is either part of a known system you haven't tagged, or a system nobody has categorized. The second kind is a finding in itself.
     - **Systems with inconsistent categorization:** components of one system that carry different impact levels. Usually that's a data-entry error, so check it.
 
-Internet-facing assets come first, because the memo identifies high-impact systems "in creating the inventory required by subsection (a)(i)." Categorize internal components of those same systems too: the deeper scans in sec. 2(a)(vii) cover the whole high-impact system, not only its public edge.
+Internet-facing assets come first, because the memo identifies high-impact systems "in creating the inventory required by subsection (a)(i)." We recommend categorizing the internal components of those same systems too. As we read sec. 2(a)(vii), the deeper scans cover the whole high-impact system, not only its public edge.
 
 ## Assess (sec. 2(a)(vi))
 
@@ -29,10 +29,10 @@ For each high-impact system, account for "known technical and operational risks 
 
 Put longer assessment notes in NetBox **journal entries** on the device or VM. They're timestamped and attributed, and they stay with the asset.
 
-!!! note "This clock starts at inventory creation"
-    The 60 days in sec. 2(a)(vi) run from "the creation of the inventory," not from the memo date. If you finished the inventory on day 30, plan to finish the high-impact assessments by about day 90.
+!!! note "On our reading, this clock starts at inventory creation"
+    As we read sec. 2(a)(vi), its 60 days run from "the creation of the inventory," not from the memo date. Confirm this with your counsel. If you finished the inventory on day 30, plan to finish the high-impact assessments by about day 90.
 
-## Done when
+## Completion criteria
 
 - [ ] Every internet-facing asset has a FIPS 199 impact, and the "needs categorization" list is empty
 - [ ] Every high-impact asset has a risk rating and a remediation status

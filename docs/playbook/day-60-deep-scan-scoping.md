@@ -8,7 +8,7 @@ NetBox doesn't scan. Your scanners do that: CDM tools, Tenable, Greenbone/OpenVA
 
 ## Set the parameters
 
-Write them down. Your sec. 2(a)(ix) summary will need them.
+Write them down. We expect your sec. 2(a)(ix) summary to draw on them.
 
 | Parameter | Suggested starting point |
 | --- | --- |
@@ -43,7 +43,7 @@ After each scan and validation pass, update each scanned device or VM:
 
 For many assets at once, use bulk edit or CSV import (with columns for the NetBox ID and the custom fields). Keep the detailed findings in your vulnerability management tool, and record the ticket or report reference in a journal entry.
 
-## Done when
+## Completion criteria
 
 - [ ] Scan parameters are documented
 - [ ] Every phase 1 and phase 2 asset has a scan date and a findings count

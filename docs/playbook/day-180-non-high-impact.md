@@ -21,7 +21,7 @@ Report 6, the status summary, shows "Other assets scanned in the last N days." R
 
 Your inventory keeps changing while you work through the plan. Anything discovered after day 30 lands in report 1 as a gap. Once it's classified, it joins the right scan phase automatically. That's the payoff of a dynamically maintained inventory: the plan stays complete without anyone rebuilding the target list.
 
-## Done when
+## Completion criteria
 
 - [ ] A written, risk-prioritized plan exists for non-high-impact systems
 - [ ] Every active asset has a scan date within the plan's window by June 9, 2027

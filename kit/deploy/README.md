@@ -2,6 +2,8 @@
 
 NSPM-19 sec. 2(b) says inventories and assessments "shall be handled and protected consistent with their sensitivity, including as controlled unclassified information or classified information where appropriate." An inventory of internet-facing systems, their open ports, and their unremediated vulnerabilities is a roadmap for an attacker, so deploy NetBox the way you would any system holding sensitive security data. Ask your ISSO where the inventory belongs before you load real data.
 
+This page covers self-hosted NetBox Community, which is free and enough for everything in the toolkit. To compare it with NetBox Enterprise and NetBox Cloud, see [Day 0: Get NetBox running](../../docs/playbook/day-0-netbox.md).
+
 ## Option A: NetBox Community with Docker (fastest)
 
 [netbox-docker](https://github.com/netbox-community/netbox-docker) is the community-maintained container distribution. Release 5.1.2 ships NetBox 4.7.
@@ -48,4 +50,4 @@ orb-agent sends what it discovers to NetBox through **Diode**, an ingestion serv
 
 Everything in this kit works offline. The NetBox and orb-agent container images, the Python packages, and this repository can be mirrored into a disconnected environment. The kit's own code makes no outbound calls.
 
-For commercial, supported deployment options, see [Beyond the deadline](../../docs/beyond-the-deadline.md).
+For supported deployment options from NetBox Labs, see [Next steps with NetBox Labs](../../docs/next-steps.md).
