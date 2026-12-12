@@ -24,7 +24,8 @@ docker compose exec netbox /opt/netbox/netbox/manage.py createsuperuser
 # Create an API token for your user in the NetBox UI: User menu > API Tokens.
 
 # 2. Prepare NetBox for NSPM-19 (needs Python 3.10+ and the requests package)
-cd /path/to/nspm-19-toolkit
+#    Use the latest numbered release: https://github.com/netboxlabs/nspm-19-toolkit/releases
+cd /path/to/nspm-19-toolkit   # the unpacked release
 python3 -m pip install requests
 export NETBOX_URL=http://localhost:8000 NETBOX_TOKEN=nbt_xxxx.yyyy
 python3 kit/bootstrap/nspm19_bootstrap.py

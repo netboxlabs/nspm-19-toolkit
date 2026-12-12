@@ -17,6 +17,8 @@ This repository contains:
 
 ## Quickstart
 
+Download the latest numbered release from the [releases page](https://github.com/netboxlabs/nspm-19-toolkit/releases) and unpack it. Use a release rather than the `main` branch, and note its number. Then, from the unpacked directory:
+
 ```bash
 export NETBOX_URL=https://netbox.example.gov NETBOX_TOKEN=nbt_xxxx.yyyy
 python3 -m pip install requests

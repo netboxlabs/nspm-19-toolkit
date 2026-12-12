@@ -8,15 +8,17 @@ This page assumes NetBox 4.4 or later is running. If it isn't yet, start with [G
 
 ## 1. Get the kit
 
-Download the toolkit to a workstation that can reach NetBox's web interface and API. You need Python 3.10 or later, and the `requests` package.
+Use a numbered release of the toolkit, not the `main` branch. Each release is tested as a whole, and its number tells you, and anyone reviewing your work, exactly which version you ran.
+
+Download the latest release from the [releases page](https://github.com/netboxlabs/nspm-19-toolkit/releases) to a workstation that can reach NetBox's web interface and API, and unpack it. You need Python 3.10 or later, and the `requests` package. Or clone the release's tag with `git`, replacing `vX.Y.Z` with the latest release number:
 
 ```bash
-git clone https://github.com/netboxlabs/nspm-19-toolkit.git
+git clone --branch vX.Y.Z --depth 1 https://github.com/netboxlabs/nspm-19-toolkit.git
 cd nspm-19-toolkit
 python3 -m pip install requests
 ```
 
-Without `git`, download the repository as a ZIP file from GitHub. For a disconnected network, copy the repository and the `requests` package into the enclave the way you bring in other software. Record the commit you used, so you know which version you're running.
+For a disconnected network, bring the release archive and the `requests` package into the enclave the way you bring in other software. Record the release number you're running. When you upgrade to a later release, read its release notes, then run the bootstrap and upload the scripts again.
 
 ## 2. Create an API token
 
@@ -59,7 +61,7 @@ On a lab instance, `kit/sample-data/load_sample_data.py` loads a fictional agenc
 
 ## Completion criteria
 
-- [ ] The kit is downloaded, and the version is recorded
+- [ ] A numbered release of the kit is downloaded, and its release number is recorded
 - [ ] The bootstrap has run
 - [ ] The seven NSPM-19 scripts are uploaded
 - [ ] The working team has NetBox access suited to each role

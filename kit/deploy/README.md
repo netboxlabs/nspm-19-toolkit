@@ -42,5 +42,3 @@ orb-agent sends what it discovers to NetBox through **Diode**, an ingestion serv
 ## Air-gapped and disconnected networks
 
 Everything in this kit works offline. The NetBox and orb-agent container images, the Python packages, and this repository can be mirrored into a disconnected environment. The kit's own code makes no outbound calls.
-
-For supported deployment options from NetBox Labs, see [Next steps with NetBox Labs](../../docs/next-steps.md).

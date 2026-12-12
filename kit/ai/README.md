@@ -26,7 +26,3 @@ The guide's [Putting authorized AI to work](../../docs/authorized-ai.md#prompts-
 ## Agent Skills
 
 [NetBox Agent Skills](https://github.com/netboxlabs/skills) are open source (Apache 2.0) instructions that help AI agents work with NetBox correctly: its data model, its API, and common workflows. Add them to agent frameworks that support skills.
-
-## When you need more
-
-The open source MCP server is read-only by design. For commercial options, see [Next steps with NetBox Labs](../../docs/next-steps.md).

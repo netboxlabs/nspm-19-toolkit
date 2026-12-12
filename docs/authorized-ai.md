@@ -38,7 +38,3 @@ Treat the answers as leads, not findings. Verify against NetBox before you act o
 ## Agent Skills
 
 [NetBox Agent Skills](https://github.com/netboxlabs/skills) (Apache 2.0) are open source instructions that teach AI agents NetBox's data model, API, and common workflows. They help agents query correctly the first time.
-
-## When you want more
-
-For commercial AI capabilities, such as agents that propose changes for human review, see [Next steps with NetBox Labs](next-steps.md).
