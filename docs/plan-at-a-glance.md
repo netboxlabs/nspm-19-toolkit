@@ -3,7 +3,7 @@
 NSPM-19 gives each federal civilian agency a series of deadlines over twelve months. This page lays them out in order, as a plan you can work through. Each step names the memo section it comes from, says briefly what we understand that section to require, and shows how the toolkit helps. Each step also links to a playbook page with the full detail.
 
 !!! info "Our reading, not an official interpretation"
-    This page reflects NetBox Labs' understanding of the memo. We build infrastructure software and aren't an authority on federal compliance. Where the text is ambiguous, we say so and explain how we've read it. Your Action Officer, your counsel, and any implementing guidance from the National Cyber Director (NCD) take precedence. Read the [full memo](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/). The verbatim text of each section is in the expandable box under each step.
+    This page reflects NetBox Labs' understanding of the memo. We build infrastructure software and aren't an authority on federal compliance. Where the text is ambiguous, we say so and explain how we've read it. Your Action Officer, your counsel, and any implementing guidance from the National Cyber Director (NCD) take precedence.
 
 ## Who it applies to
 
@@ -11,15 +11,20 @@ Section 2 directs "each Federal civilian agency, as defined in section 7(a) of t
 
 ## Day 0: Get NetBox running
 
+!!! info "If your agency already runs NetBox 4.4 or later, skip this step."
+
 **Memo:** no deadline of its own, but sec. 2(b) governs where the inventory may live.
 
-**What it takes.** Every later step depends on a system of record for your inventory. If your agency already runs NetBox 4.4 or later, skip this step.
+**What it takes.** Every later step depends on a system of record for your inventory.
 
-**How the toolkit helps.** It compares the three ways to run NetBox: free, self-hosted NetBox Community, NetBox Enterprise, and NetBox Cloud. Community is enough for everything in this toolkit. The page also includes a hardening checklist aimed at sec. 2(b) and a short path to a working instance.
+**How the toolkit helps.** It compares the three ways to run NetBox: self-hosted NetBox Community, NetBox Enterprise, and NetBox Cloud. Community is enough for everything in this toolkit. The page also includes a hardening checklist aimed at sec. 2(b) and a short path to a working instance.
 
 **Playbook:** [Day 0: Get NetBox running](playbook/day-0-netbox.md)
 
-## Day 15 (Dec 26, 2026): Name an Action Officer and set up the toolkit
+## Day 15: Name an Action Officer and set up the toolkit
+
+Due December 26, 2026
+{ .subtitle }
 
 **Memo:** sec. 6(b)
 
@@ -32,7 +37,10 @@ Section 2 directs "each Federal civilian agency, as defined in section 7(a) of t
 
 **Playbook:** [Day 15: Action Officer and toolkit setup](playbook/day-15-action-officer.md)
 
-## Day 30 (Jan 10, 2027): Build the internet-facing inventory
+## Day 30: Build the internet-facing inventory
+
+Due January 10, 2027
+{ .subtitle }
 
 **Memo:** sec. 2(a)(i)
 
@@ -57,7 +65,10 @@ To keep the inventory current after day 30, see [Keeping it dynamic](keeping-it-
 
 **Playbook:** [Day 30: Internet-facing inventory](playbook/day-30-internet-facing-inventory.md)
 
-## Day 60 (Feb 9, 2027): Identify high-impact systems
+## Day 60: Identify high-impact systems
+
+Due February 9, 2027
+{ .subtitle }
 
 **Memo:** sec. 2(a)(v)
 
@@ -70,7 +81,10 @@ To keep the inventory current after day 30, see [Keeping it dynamic](keeping-it-
 
 **Playbook:** [Day 60: High-impact systems](playbook/day-60-high-impact-systems.md)
 
-## Day 60 (Feb 9, 2027): Scope and run deeper scans of high-impact systems
+## Day 60: Scope and run deeper scans of high-impact systems
+
+Due February 9, 2027
+{ .subtitle }
 
 **Memo:** sec. 2(a)(vii)
 
@@ -84,6 +98,9 @@ To keep the inventory current after day 30, see [Keeping it dynamic](keeping-it-
 **Playbook:** [Day 60: Deep scan scoping](playbook/day-60-deep-scan-scoping.md)
 
 ## Inventory + 60 days: Assess each high-impact system
+
+Due 60 days after the inventory is created
+{ .subtitle }
 
 **Memo:** sec. 2(a)(vi)
 
@@ -102,7 +119,10 @@ To keep the inventory current after day 30, see [Keeping it dynamic](keeping-it-
 
 **Playbook:** [Day 60: High-impact systems, "Assess"](playbook/day-60-high-impact-systems.md#assess-sec-2avi)
 
-## Day 90 (Mar 11, 2027): Assess every internet-facing system, then act on risk
+## Day 90: Assess every internet-facing system, then act on risk
+
+Due March 11, 2027
+{ .subtitle }
 
 **Memo:** sec. 2(a)(ii)
 
@@ -137,7 +157,10 @@ Script 6 shows how much of the population has been assessed.
 
 **Playbook:** [Day 90: Risk and exposure](playbook/day-90-risk-and-exposure.md)
 
-## Day 180 (Jun 9, 2027): Extend the analysis to everything else
+## Day 180: Extend the analysis to everything else
+
+Due June 9, 2027
+{ .subtitle }
 
 **Memo:** sec. 2(a)(viii)
 
@@ -150,7 +173,10 @@ Script 6 shows how much of the population has been assessed.
 
 **Playbook:** [Day 180: Everything else](playbook/day-180-non-high-impact.md)
 
-## Month 12 (Dec 11, 2027): Remove or replace end-of-life systems
+## Month 12: Remove or replace end-of-life systems
+
+Due no later than December 11, 2027
+{ .subtitle }
 
 **Memo:** sec. 2(a)(iii)
 

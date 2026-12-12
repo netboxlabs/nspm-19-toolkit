@@ -16,3 +16,5 @@
   .md-typeset .admonition { font-size: 8.5pt; }
   @page { size: letter; margin: 0.5in; }
 }
+/* Muted deadline line directly under a heading (plan at a glance) */
+.md-typeset .subtitle { color: var(--md-default-fg-color--light); font-size: 0.85em; margin-top: -0.6em; }
