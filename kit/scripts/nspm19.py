@@ -254,7 +254,9 @@ def to_csv(rows: list[dict]) -> str:
     return buf.getvalue()
 
 
-def md_table(rows: list[dict], limit: int | None = None) -> str:
+def md_table(
+    rows: list[dict], limit: int | None = None, more: str = "run again with CSV output for the full list"
+) -> str:
     if not rows:
         return "_None._\n"
     shown = rows[:limit] if limit else rows
@@ -266,7 +268,7 @@ def md_table(rows: list[dict], limit: int | None = None) -> str:
     out = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     out += ["| " + " | ".join(esc(r[c]) for c in cols) + " |" for r in shown]
     if limit and len(rows) > limit:
-        out.append(f"\n_{len(rows) - limit} more rows: run again with CSV output for the full list._")
+        out.append(f"\n_{len(rows) - limit} more rows: {more}._")
     return "\n".join(out) + "\n"
 
 
@@ -312,7 +314,9 @@ def analyze_inventory(review_max_age_days: int):
             and (in_public or is_primary_of_facing)
         ):
             effective = "internet-facing"  # an internet-facing asset's public or primary address faces the internet
-        system_id = cf(ip, "nspm19_system_id") or (cf(parent, "nspm19_system_id") if parent else None)
+        # Scripts 2 and 4 to 6 read the system ID from the device or VM, so that's where it must be.
+        parent_system_id = cf(parent, "nspm19_system_id") if parent else None
+        system_id = parent_system_id or cf(ip, "nspm19_system_id")
         justification = cf(ip, "nspm19_exposure_justification") or (
             cf(parent, "nspm19_exposure_justification") if parent else None
         )
@@ -328,8 +332,12 @@ def analyze_inventory(review_max_age_days: int):
         if effective != "internal":
             if parent is None:
                 gaps.append("not linked to a device or VM")
-            if not system_id:
-                gaps.append("no system ID")
+                if not system_id:
+                    gaps.append("no system ID")
+            elif not parent_system_id:
+                gaps.append("no system ID on device or VM")
+            if HAS_OWNER and owner is None:
+                gaps.append("no owner")
             if parent is not None and not cf(parent, "nspm19_it_ot"):
                 gaps.append("IT/OT not set")
         if effective == "internet-facing":
@@ -998,6 +1006,8 @@ class StatusSummary(Script):
             a for a in all_assets if asset_exposure(a, by_parent.get((kind(a), a.pk), [])) == "internet-facing"
         ]
         high = [a for a in all_assets if cf(a, "nspm19_fips199_impact") == "high"]
+        other = [a for a in all_assets if a not in high]
+        unrated = [a for a in facing_assets if not cf(a, "nspm19_risk")]
         stale = today - timedelta(days=data["rescan_after_days"])
 
         def scanned(objs):
@@ -1063,6 +1073,16 @@ class StatusSummary(Script):
                 },
             ]
         )
+        if unrated:
+            out += "\nInternet-facing assets with no risk rating yet:\n\n"
+            out += md_table(
+                [
+                    {"asset": str(a), "type": kind(a), "system_id": cf(a, "nspm19_system_id") or ""}
+                    for a in sorted(unrated, key=str)
+                ],
+                limit=25,
+                more="export devices and VMs with the NSPM-19 asset inventory template for the full list",
+            )
         out += "\n## 3. Validated vulnerabilities\n\n"
         out += md_table(
             [
@@ -1074,7 +1094,7 @@ class StatusSummary(Script):
                 },
                 {
                     "measure": f"Other assets scanned in the last {data['rescan_after_days']} days",
-                    "value": f"{scanned([a for a in all_assets if a not in high])} of {len(all_assets) - len(high)}",
+                    "value": f"{scanned(other)} of {len(other)} ({pct(scanned(other), len(other))})",
                 },
             ]
         )

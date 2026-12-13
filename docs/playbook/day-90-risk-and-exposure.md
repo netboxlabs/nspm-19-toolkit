@@ -8,7 +8,7 @@ Day 60 covered high-impact systems. As we read sec. 2(a)(ii), the 90-day deadlin
 
 ## Assess every internet-facing system
 
-Use the same fields as for high-impact systems: **Risk rating**, **Remediation status**, and **Controls**. The saved filter **NSPM-19: internet-facing IP addresses** and script 1 list the population. Script 6's "Risk-assessment results" section shows how much of it you've covered.
+Use the same fields as for high-impact systems: **Risk rating**, **Remediation status**, and **Controls**. Record them on each device or VM. Script 6's "Risk-assessment results" section counts the internet-facing assets and lists those with no risk rating yet. For the full list with every field, export devices and VMs with **NSPM-19 asset inventory (CSV)** and filter its exposure column for `internet-facing`.
 
 ## (C) Remove exposure that isn't operationally necessary
 
@@ -19,7 +19,8 @@ This is often the fastest risk reduction available. Run script **3. Internet exp
 | Network device management interface (SSH, Telnet, SNMP, NETCONF, gNMI) reachable from the internet | High | CISA BOD 23-02 directs agencies to remove these interfaces from the internet or protect them |
 | Web port on a network device | Medium | It could be a service, like a VPN portal, or the management UI. Confirm which. |
 | Cleartext or legacy remote access (Telnet, FTP, TFTP, r-services) | High | Rarely necessary, and trivially abused |
-| Remote administration (SSH, RDP, VNC, WinRM, IPMI) | High | A common initial-access path |
+| Remote administration (SSH, RDP, VNC, WinRM, IPMI, NETCONF, gNMI) on any asset | High | A common initial-access path |
+| Network management (SNMP) on any asset | High | SNMP exposes configuration and is often weakly authenticated |
 | Databases and caches, file sharing and directory services | High | Almost never need to face the internet |
 | Container and orchestration control planes (Docker API, etcd, Kubernetes API, kubelet) | High | Exposure can mean full compromise |
 | Industrial / OT protocols (Modbus, DNP3, S7, BACnet, EtherNet/IP, IEC 104, Niagara Fox) | High | OT protocols generally lack authentication |
@@ -28,7 +29,7 @@ This is often the fastest risk reduction available. Run script **3. Internet exp
 
 For each finding, either:
 
-- **Remove the exposure:** close the port or rule, move management to an out-of-band network, or put the service behind a VPN or zero-trust access proxy. Then set **Remediation status** to `exposure-removed` and record what changed in a journal entry. The next discovery run or nmap import confirms the port is closed, and the toolkit clears it from the inventory.
+- **Remove the exposure:** close the port or rule, move management to an out-of-band network, or put the service behind a VPN or zero-trust access proxy. Then set **Remediation status** to `exposure-removed` and record what changed in a journal entry. The next discovery run or nmap import confirms the port is closed, and the toolkit removes it from the address's observed open ports.
 - **Keep it, with reasons:** write the **Exposure justification**, restrict sources where you can, record the controls, and set **Exposure last reviewed**.
 
 ## (A) Remediate where feasible

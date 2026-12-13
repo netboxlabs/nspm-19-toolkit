@@ -15,7 +15,7 @@ That record is what [NetBox](https://github.com/netbox-community/netbox) was bui
 
 - **[The plan at a glance](plan-at-a-glance.md):** each requirement in timeline order, with the memo section, what we understand it to require, and how the toolkit helps.
 - **[The playbook](playbook/index.md):** step by step, deadline by deadline, from getting NetBox running to month 12.
-- **[The toolkit on GitHub](https://github.com/netboxlabs/nspm-19-toolkit):** working code. A one-command NetBox setup, seven NSPM-19 reports and tools, discovery configuration, an nmap importer, and AI integration. All of it is Apache 2.0 licensed. Download a numbered release from the [releases page](https://github.com/netboxlabs/nspm-19-toolkit/releases).
+- **[The toolkit on GitHub](https://github.com/netboxlabs/nspm-19-toolkit):** working code. A one-command NetBox setup, seven NSPM-19 scripts, discovery configuration, an nmap importer, and AI integration. All of it is Apache 2.0 licensed. Download a numbered release from the [releases page](https://github.com/netboxlabs/nspm-19-toolkit/releases).
 - **[Printable checklist](checklist.md):** one page for your Action Officer.
 
 ## The timeline
@@ -54,7 +54,7 @@ The [Day 30 playbook](playbook/day-30-internet-facing-inventory.md) walks throug
 - **Free first.** Everything in the playbook works with free software. NetBox, orb-agent, the NetBox MCP Server, and this kit are open source. Diode, which carries orb-agent's results into NetBox, is free to use under the NetBox Limited Use License (source-available, not open source). The nmap importer path needs no Diode at all. Where a NetBox Labs product can make a step easier, the playbook says so in a note marked "Optional, from NetBox Labs."
 - **Inside your boundary.** The memo directs agencies to protect inventories "consistent with their sensitivity." The kit runs anywhere, including air-gapped networks, and its own code makes no outbound calls.
 - **Complement, don't replace.** NetBox is not a vulnerability scanner, and it doesn't replace CDM or your existing tools. It is the system of record that ties them together: what exists, who owns it, what's exposed, and what's being done about it.
-- **Honest about limits.** The reports reflect what is recorded in NetBox. They draft the memo's deliverables, but your agency's people make the determinations.
+- **Honest about limits.** The scripts' output reflects what is recorded in NetBox. They draft the memo's deliverables, but your agency's people make the determinations.
 
 ## About this toolkit
 

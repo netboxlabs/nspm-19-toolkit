@@ -14,13 +14,13 @@ An inventory of every internet-facing system, its open ports, and its unremediat
 
 ## Choose how to run NetBox
 
-The toolkit targets NetBox 4.4 and later, and it uses only core NetBox features: custom fields, tags, saved filters, export templates, and custom scripts.
+The toolkit targets NetBox 4.4 and later, and it uses only core NetBox features: custom fields, tags, saved filters, export templates, and custom scripts. It has been tested on NetBox 4.7, so a new deployment should use the latest 4.7 release or later.
 
 **NetBox Community: free, open source, self-hosted.** This is what the toolkit is built and tested on, and it's enough for everything in this guide. You run it on your own infrastructure, inside your boundary, including on disconnected networks. You also support it yourself: installation, upgrades, backups, and high availability are your team's job. Start here if you want to begin today without a procurement action. See [Deploy NetBox Community](#deploy-netbox-community) below.
 
 **NetBox Enterprise: self-hosted, supported by NetBox Labs.** NetBox Enterprise also runs on your own infrastructure, inside your boundary. It adds push-button installation, supported upgrades, built-in backup and restore, SSO and LDAP, and 24/7 support for high-priority issues. It has three tiers: Professional, Premium, and Air Gap. Air Gap is an appliance tier for disconnected networks.
 
-**NetBox Cloud: run for you by NetBox Labs.** NetBox Labs handles upgrades, security patches, and backups. On NetBox Cloud, custom scripts, which the toolkit's reports use, need a paid plan, because the Free plan doesn't include them. As with any hosted service, confirm that it fits your agency's authorization requirements and the sensitivity of your inventory data (sec. 2(b)) before you load NSPM-19 data.
+**NetBox Cloud: run for you by NetBox Labs.** NetBox Labs handles upgrades, security patches, and backups. On NetBox Cloud, custom scripts, which the toolkit uses, need a paid plan, because the Free plan doesn't include them. As with any hosted service, confirm that it fits your agency's authorization requirements and the sensitivity of your inventory data (sec. 2(b)) before you load NSPM-19 data.
 
 Whichever you choose, the toolkit and your data work the same way, and you can move later. A Community database carries over to NetBox Enterprise or NetBox Cloud. For editions, capabilities, and contacts, see [Next steps with NetBox Labs](../next-steps.md). The rest of this page covers the do-it-yourself Community path.
 

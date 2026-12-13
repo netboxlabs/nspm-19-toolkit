@@ -31,6 +31,7 @@
 ## By Mar 11, 2027 (day 90): risk assessment (2(a)(ii))
 
 - [ ] Comprehensive risk assessment of every internet-facing system
+- [ ] Written plan for scanning non-high-impact systems (2(a)(viii)) (recommended)
 
 ## Then, on a risk-prioritized timeline (2(a)(ii)(A)–(C))
 

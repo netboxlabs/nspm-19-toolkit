@@ -269,6 +269,15 @@ def main():
         ),
     ]
 
+    # NetBox 4.5 and later have an Owner field. Leave some systems without one so script 1 shows the gap.
+    owners = {}
+    if nb.s.get(f"{nb.base}/users/owners/", params={"limit": 1}, timeout=30).status_code == 200:
+        group = nb.get_or_create("/users/owner-groups/", {"name": "Example Agency"})
+        owners = {
+            system: nb.get_or_create("/users/owners/", {"name": owner}, {"group": group["id"]})["id"]
+            for system, owner in [("EA-NET-001", "Network Operations"), ("EA-BEN-002", "Benefits Program Office")]
+        }
+
     for name, kind, role, dtype, platform, cfs, ips in assets:
         if kind == "device":
             obj = nb.get_or_create(
@@ -322,6 +331,9 @@ def main():
             )
             ep = "/dcim/devices/" if kind == "device" else "/virtualization/virtual-machines/"
             nb.s.patch(f"{nb.base}{ep}{obj['id']}/", json={"primary_ip4": ip["id"]}, timeout=30).raise_for_status()
+        if owner := owners.get(cfs.get("nspm19_system_id")):
+            ep = "/dcim/devices/" if kind == "device" else "/virtualization/virtual-machines/"
+            nb.s.patch(f"{nb.base}{ep}{obj['id']}/", json={"owner": owner}, timeout=30).raise_for_status()
 
     # Addresses discovery found but nobody has classified yet (inventory gaps)
     for addr, ports in [

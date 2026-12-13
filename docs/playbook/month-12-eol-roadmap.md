@@ -28,6 +28,10 @@ Run script **5. End-of-life replacement roadmap**. It lists every asset that is 
 
 It also lists internet-facing or high-impact assets with **no lifecycle date at all**. That's a data gap to close.
 
+### Outdated systems without a published end-of-life date
+
+The memo covers "outdated or end-of-life" systems. Some outdated systems have no vendor date to record: software the vendor abandoned without notice, firmware that can no longer be patched, or a homegrown system nobody maintains. For each one, set the asset's own **End of life / end of support** date to the date you judged it outdated, and record the reason in a journal entry. It then appears in the roadmap like any other end-of-life asset.
+
 For each asset, set a **Replacement target date** and track the work with **Remediation status**. Where replacement can't happen in time, document controls. Sec. 3(d) separately calls for a federal plan for "replacing or securing through a Zero Trust architecture IT and OT systems that cannot be adequately secured through conventional patching," and your roadmap data is likely to feed it.
 
 ## Budget and appropriations
@@ -39,5 +43,6 @@ The memo makes the roadmap "subject to the availability of appropriations." Expo
 - [ ] Every device type and platform in use has a lifecycle date, or a note saying none is published
 - [ ] Every end-of-life asset has a replacement target date on or before December 11, 2027. Where appropriations or operations prevent that, document the constraint and the controls in place, and raise it through your Action Officer.
 - [ ] The roadmap is reviewed monthly
+- [ ] By December 11, 2027, each asset on the roadmap is removed or replaced, or its constraint, controls, and new date are documented and reported through your Action Officer
 
 **Next:** [Reporting to the NCD](reporting.md)

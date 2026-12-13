@@ -32,7 +32,7 @@ Run script **4. Deep vulnerability scan scope**. It sorts every device and VM in
 | 3 | Other internet-facing | 2(a)(viii) |
 | 4 | Everything else | 2(a)(viii) |
 
-Within each phase, it orders assets by risk rating, then by open validated findings, then by oldest scan. Choose **Target list** output for a plain list of addresses that any scanner accepts (`nmap -iL`, an OpenVAS target, or a Nessus scan). Leave **only due** checked to skip assets scanned within your rescan window.
+Within each phase, it orders assets by risk rating, then by open validated findings, then by oldest scan. Choose **Target list** output for a plain list of addresses that any scanner accepts (`nmap -iL`, an OpenVAS target, or a Nessus scan). Leave **Only due** checked to skip assets scanned within your rescan window.
 
 For ad hoc lists, filter any IP list in NetBox and export it with the **NSPM-19 scanner targets** export template.
 

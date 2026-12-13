@@ -49,21 +49,24 @@ All objects are prefixed `nspm19` or `NSPM-19`, and the bootstrap never deletes 
 
 **Custom fields** (in an "NSPM-19" group):
 
-| Field | On | Purpose |
-| --- | --- | --- |
-| Exposure (`nspm19_exposure`) | Devices, VMs, IPs, services, prefixes | Internet-facing / internal only / unknown |
-| Exposure justification | Devices, VMs, IPs, services | Why exposure is operationally necessary |
-| Exposure last reviewed | Devices, VMs, IPs, services | When someone last confirmed it |
-| FISMA system ID | Devices, VMs, IPs, services | Ties components to the information system they belong to |
-| IT or OT | Devices, VMs | The memo covers both |
-| FIPS 199 impact | Devices, VMs | High / moderate / low |
-| Risk rating | Devices, VMs, IPs, services | Result of your risk assessment |
-| Remediation status | Devices, VMs, IPs, services | Open, in progress, remediated, controls documented, exposure removed, risk accepted |
-| Controls (where remediation is not feasible) | Devices, VMs, IPs, services | Documents controls when timely remediation is not operationally feasible |
-| Last vulnerability scan / Validated critical/high findings | Devices, VMs | Scan coverage and results |
-| End of life / end of support | Devices, VMs, device types, platforms | Set once per model or OS, and override it per asset if needed |
-| Replacement target date | Devices, VMs | Your end-of-life roadmap |
-| Observed open ports / Last observed by discovery | IPs | Written by discovery |
+| Field | Name (CSV column is `cf_` + name) | On | Purpose and values |
+| --- | --- | --- | --- |
+| Exposure | `nspm19_exposure` | Devices, VMs, IPs, services, prefixes | `internet-facing`, `internal`, or `unknown` |
+| Exposure justification | `nspm19_exposure_justification` | Devices, VMs, IPs, services | Why exposure is operationally necessary |
+| Exposure last reviewed | `nspm19_exposure_reviewed` | Devices, VMs, IPs, services | When someone last confirmed it (YYYY-MM-DD) |
+| FISMA system ID | `nspm19_system_id` | Devices, VMs, IPs, services | The information system a component belongs to. Scripts 2 to 6 read it from the device or VM. |
+| IT or OT | `nspm19_it_ot` | Devices, VMs | `it` or `ot` |
+| FIPS 199 impact | `nspm19_fips199_impact` | Devices, VMs | `high`, `moderate`, or `low` |
+| Risk rating | `nspm19_risk` | Devices, VMs, IPs, services | `critical`, `high`, `medium`, or `low` |
+| Remediation status | `nspm19_remediation_status` | Devices, VMs, IPs, services | `open`, `in-progress`, `remediated`, `controls-documented`, `exposure-removed`, or `risk-accepted` |
+| Controls (where remediation is not feasible) | `nspm19_compensating_controls` | Devices, VMs, IPs, services | Documents controls when timely remediation is not operationally feasible |
+| Last vulnerability scan | `nspm19_last_vuln_scan` | Devices, VMs | Date of the last deeper scan (YYYY-MM-DD) |
+| Validated critical/high findings | `nspm19_validated_findings` | Devices, VMs | Count of open validated findings |
+| End of life / end of support | `nspm19_eol_date` | Devices, VMs, device types, platforms | Set once per model or OS, and override it per asset if needed (YYYY-MM-DD) |
+| Replacement target date | `nspm19_replacement_target` | Devices, VMs | Your end-of-life roadmap (YYYY-MM-DD) |
+| Observed open ports / Last observed by discovery | `nspm19_observed_ports` / `nspm19_last_observed` | IPs | Written by discovery |
+
+In a CSV import, a choice field takes the lowercase value shown here, not its label.
 
 **Saved filters:** internet-facing IPs, unknown-exposure IPs, high-impact devices and VMs, and open remediation items on devices and VMs.
 
@@ -77,7 +80,9 @@ How the scripts read the inventory:
 
 - A device or VM counts as internet-facing if it, or any of its IP addresses, is marked internet-facing.
 - A public address with no interface of its own belongs to the device or VM of its **NAT (inside)** address.
-- Script 1 shows each address's owner from NetBox's Owner field (NetBox 4.5 and later), or its device's or VM's owner.
+- The FISMA system ID, FIPS 199 impact, IT or OT, risk, and remediation fields are read from the device or VM. Script 1 flags an internet-facing address whose device or VM has no system ID.
+- Script 1 shows each address's owner from NetBox's Owner field, or its device's or VM's owner, and flags addresses with neither. The Owner field needs NetBox 4.5 or later.
+- Scripts run with full read access to the inventory, whatever object permissions the user running them has. Grant permission to run them only to people cleared to see the whole inventory.
 
 | Script | Writes to NetBox? | Output |
 | --- | --- | --- |
@@ -94,4 +99,4 @@ How the scripts read the inventory:
 - NetBox 4.4 or later. Tested on NetBox 4.7.7 (netbox-docker 5.1.2), and the host-side tools on Python 3.14. Versions 4.4 to 4.6 are supported by design but not yet tested.
 - The bootstrap, importer, and sample loader need Python 3.10+ and `requests`. The scripts run inside NetBox.
 - NetBox is the inventory and system of record. It is not a vulnerability scanner. The kit scopes your scanners, records what they find, and reports on it. Keep using the scanners and CDM tools your agency already runs.
-- The reports reflect what is recorded in NetBox. They draft the memo's deliverables, but they don't replace your agency's judgment, risk assessment, or review.
+- Script output reflects what is recorded in NetBox. They draft the memo's deliverables, but they don't replace your agency's judgment, risk assessment, or review.

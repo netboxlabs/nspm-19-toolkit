@@ -16,7 +16,8 @@ This toolkit is aimed at unclassified systems. Don't put classified information 
 Recommended in the first week
 { .subtitle }
 
-!!! info "If your agency already runs NetBox 4.4 or later, skip this step."
+!!! info "Already running NetBox?"
+    If your agency already runs NetBox 4.4 or later, skip this step.
 
 **Memo:** no deadline of its own, but sec. 2(b) governs where the inventory may live.
 
@@ -76,7 +77,7 @@ The memo doesn't define "internet-facing." We use: reachable from the public int
 
 1. **Declare** your public address space as tagged prefixes.
 2. **Load** what you already know, then **discover** the rest. The kit's nmap importer loads scans, including scans run from outside your perimeter. orb-agent (open source, Public Preview) adds recurring discovery, and script 0 copies what it finds into the inventory.
-3. **Reconcile.** Script 1 lists every gap: unclassified exposure, no owning system, no IT or OT designation, no justification, or a stale review.
+3. **Reconcile.** Script 1 lists each address's gaps, such as unclassified exposure, no device or VM link, no FISMA system ID, no owner, no IT or OT designation, no justification, and a missing or stale review.
 
 To keep the inventory current after day 30, see [Keeping it dynamic](keeping-it-dynamic.md).
 
@@ -188,7 +189,7 @@ Due June 9, 2027
 
 **What the memo asks.** Establish and begin implementing a risk-prioritized plan to extend the deeper vulnerability analysis to non-high-impact systems, and complete that analysis within 180 days.
 
-**How the toolkit helps.** Script 4 already sorts non-high-impact assets into phase 3 (internet-facing) and phase 4 (everything else), in risk order. Run it monthly to get each batch's target list. New assets land in the right phase as soon as they're classified, so the plan stays complete without anyone rebuilding the target list.
+**How the toolkit helps.** Script 4 already sorts non-high-impact assets into phase 3 (internet-facing) and phase 4 (everything else), in risk order. Run it once with CSV output, split the rows into monthly batches by site or system, and write that down as the plan, ideally by about day 90. New assets land in the right phase as soon as they're classified, so the plan stays complete without anyone rebuilding the target list.
 
 ??? quote "Memo text: sec. 2(a)(viii)"
     "establish and begin implementing a risk-prioritized plan to extend the vulnerability analysis described in subsection (a)(vii) of this section to non-high-impact systems, and complete that analysis within 180 days of the date of this memorandum; and"
@@ -265,13 +266,16 @@ For how this work lines up with existing CISA directives and NIST standards, see
 ## Terms used in this guide
 
 - **Action Officer:** the senior official each agency designates under sec. 6(b). The agency's summaries go through them.
+- **BOD:** a CISA Binding Operational Directive.
 - **CDM:** CISA's Continuous Diagnostics and Mitigation program.
 - **CUI:** controlled unclassified information.
 - **Diode:** NetBox Labs' ingestion service. It carries orb-agent's discovery results into NetBox. It's free to use under the NetBox Limited Use License.
 - **FIPS 199 / FIPS 200:** the NIST standards for categorizing federal information systems (low, moderate, or high impact) and their minimum security requirements.
 - **FISMA system:** an information system in your agency's FISMA inventory, with its own authorization boundary.
 - **ISSO:** information system security officer.
+- **MCP:** Model Context Protocol, an open standard for connecting AI assistants to tools and data, such as NetBox.
 - **NCD:** the National Cyber Director.
 - **NSC/HSC:** the National Security Council and Homeland Security Council.
 - **orb-agent:** NetBox Labs' open source discovery agent (Public Preview).
 - **SI:** "Super Intelligence," the memo's term for advanced AI (sec. 1).
+- **SOC:** security operations center. SOC 2 and SOC 3 reports are different: independent audit reports on a service provider's controls.

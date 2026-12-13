@@ -4,7 +4,7 @@
 
 The memo doesn't set a deadline for this step. It takes an afternoon, and finishing it alongside the [Day 15](day-15-action-officer.md) deliverable leaves day 30 for the inventory itself.
 
-This page assumes NetBox 4.4 or later is running. If it isn't yet, start with [Get NetBox running](get-netbox-running.md).
+This page assumes NetBox 4.4 or later is running. If it isn't yet, start with [Get NetBox running](get-netbox-running.md). The toolkit has been tested on NetBox 4.7. On 4.4 to 4.6, try it on a lab instance first (step 6).
 
 ## 1. Get the kit
 
@@ -27,7 +27,7 @@ In NetBox, open your user menu, choose **API Tokens**, and add a token with **wr
 - **NetBox 4.5 and later:** tokens look like `nbt_<key>.<token>`. Use them as shown below.
 - **NetBox 4.4:** use a legacy token (a 40-character string). The kit detects which kind you have.
 
-After the bootstrap, give discovery, reporting, and AI integrations their own narrowly scoped tokens (see step 5).
+After the bootstrap, give discovery and AI integrations their own narrowly scoped tokens (see step 5).
 
 ## 3. Run the bootstrap
 
@@ -54,6 +54,9 @@ Give each part of the working team (see [Day 15](day-15-action-officer.md)) acce
 | Action Officer, leadership | View, and run the NSPM-19 scripts |
 | Discovery (Diode or the nmap importer) | A dedicated API token |
 | AI assistants | A dedicated read-only token ([details](../authorized-ai.md)) |
+
+!!! warning "Script output covers the whole inventory"
+    The NSPM-19 scripts read every record in NetBox, whatever object permissions the person running them has. A system owner whose permissions are limited to their own systems would still see everything in a script's output. Give permission to run the scripts only to people cleared to see the whole inventory (sec. 2(b)).
 
 ## 6. Try it on sample data (optional)
 

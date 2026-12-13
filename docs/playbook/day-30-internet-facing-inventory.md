@@ -12,7 +12,7 @@ The memo asks for an inventory of internet-facing "systems." In this toolkit, th
 
 - **Addresses:** the public IP addresses the internet can reach. This is where discovery starts, and where exposure is classified.
 - **Devices and VMs:** the assets that answer on those addresses. Link each address to one.
-- **Systems:** the FISMA information systems those assets belong to, recorded in the "FISMA system ID" field. These are the "systems" in the memo's language, as we read it.
+- **Systems:** the FISMA information systems those assets belong to, recorded in the "FISMA system ID" field on each device or VM. These are the "systems" in the memo's language, as we read it.
 
 A device or VM counts as internet-facing in every report if it, or any of its addresses, is marked internet-facing.
 
@@ -68,8 +68,10 @@ For each internet-facing address:
 
 - set **Exposure** to `internet-facing`
 - link it to its device or VM
-- record the **FISMA system ID**
-- record who is responsible for it in NetBox's **Owner** field (NetBox 4.5 and later), or on the device or VM it belongs to
+- record the **FISMA system ID** on that device or VM. The later scripts read it there.
+- record who is responsible for it in NetBox's **Owner** field, on the address or on its device or VM
+
+The Owner field needs NetBox 4.5 or later. On NetBox 4.4, assign a contact with a role such as "System owner" to each device or VM instead. Script 1 checks for an owner only on 4.5 and later.
 
 Include OT. Building automation, industrial controls, and field gateways with any remote path count, so set **IT or OT** to `OT` on those devices.
 
@@ -78,11 +80,13 @@ Include OT. Building automation, industrial controls, and field gateways with an
 In a CSV import, each custom field is a column named `cf_` plus the field name. For example, this creates an address with its NSPM-19 fields:
 
 ```csv
-address,status,dns_name,cf_nspm19_exposure,cf_nspm19_system_id,cf_nspm19_exposure_justification,cf_nspm19_exposure_reviewed
-203.0.113.10/24,active,www.example.gov,internet-facing,EX-0042,Public website,2026-12-12
+address,status,dns_name,cf_nspm19_exposure,cf_nspm19_exposure_justification,cf_nspm19_exposure_reviewed
+203.0.113.10/24,active,www.example.gov,internet-facing,Public website,2026-12-12
 ```
 
-To update existing objects, include an `id` column with each object's NetBox ID. For example, use `id,cf_nspm19_it_ot,cf_nspm19_fips199_impact` on the device import page. The [kit README](https://github.com/netboxlabs/nspm-19-toolkit/blob/main/kit/README.md#what-the-bootstrap-adds) lists every field.
+Choice fields take the lowercase value, such as `internet-facing` or `ot`, not the label shown in the web UI.
+
+To update existing objects, include an `id` column with each object's NetBox ID. For example, use `id,cf_nspm19_system_id,cf_nspm19_it_ot,cf_nspm19_fips199_impact` on the device import page. The [kit README](https://github.com/netboxlabs/nspm-19-toolkit/blob/main/kit/README.md#what-the-bootstrap-adds) lists every field.
 
 ### Public addresses that NAT to an internal host
 
@@ -99,7 +103,9 @@ The memo calls for "automated discovery methods where appropriate." There are tw
 
 Run nmap from an authorized vantage point outside your perimeter, such as a small cloud VM your agency controls, to see what the internet sees. Then carry the XML back inside your boundary and import it. Nothing needs to reach into your network. The same importer loads scans you already run internally.
 
-To build the ranges file, filter the prefix list in NetBox by the tag `nspm19-agency-public`. Then choose **Export > NSPM-19 scan ranges (one prefix per line)**.
+To build the ranges file, filter the prefix list in NetBox by the tag `nspm19-agency-public`. Then choose **Export > NSPM-19 scan ranges (one prefix per line)**, and save the file as `agency-public-ranges.txt`.
+
+The importer reads `NETBOX_URL` and `NETBOX_TOKEN` from the environment, as the bootstrap does. Use the dedicated discovery token from [Preparing NetBox for NSPM-19](prepare-netbox.md#5-set-up-access), not the administrator token.
 
 ```bash
 sudo nmap -sS -Pn --top-ports 1000 -oX scan-tcp.xml -iL agency-public-ranges.txt
@@ -157,7 +163,8 @@ It reports these gaps:
 | --- | --- |
 | exposure not classified / exposure unknown | Decide: internet-facing or internal. Discovery found something answering here. |
 | not linked to a device or VM | Find the asset, and link the address to its interface or set its NAT (inside) address |
-| no system ID | Assign it to a FISMA system, and find its owner |
+| no system ID / no system ID on device or VM | Set the FISMA system ID on the device or VM |
+| no owner | Set the Owner on the address or on its device or VM (NetBox 4.5 and later) |
 | IT/OT not set | Set it on the device or VM |
 | no exposure justification | Record why exposure is operationally necessary, or mark it for removal (day 90) |
 | exposure never reviewed / stale exposure review | Have the owner confirm, then set "Exposure last reviewed" |
@@ -173,7 +180,7 @@ At day 30, take a dated snapshot:
 
 1. Open **IPAM > IP Addresses**, and apply the saved filter **NSPM-19: internet-facing IP addresses**.
 2. Choose **Export > NSPM-19 internet-facing inventory (CSV)**.
-3. For the asset-level view, export devices and VMs with **NSPM-19 asset inventory (CSV)**.
+3. For the asset-level view, export devices and VMs with **NSPM-19 asset inventory (CSV)**. Its exposure column is worked out the same way as in the scripts, so a device with an internet-facing address shows as internet-facing.
 
 Mark and store the files according to your CUI program (sec. 2(b)).
 

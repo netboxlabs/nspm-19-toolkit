@@ -27,6 +27,8 @@ For each high-impact system, account for "known technical and operational risks 
 | Remediation status | Open, in progress, remediated, controls documented, exposure removed, or risk accepted |
 | Controls (where remediation is not feasible) | What you implemented and documented under sec. 2(a)(vi)(B) |
 
+"Risk accepted" is there for your agency's own records. It isn't one of the actions the memo names, so on our reading it doesn't close an item under sec. 2(a)(ii) or 2(a)(vi).
+
 Put longer assessment notes in NetBox **journal entries** on the device or VM. They're timestamped and attributed, and they stay with the asset.
 
 !!! note "On our reading, this clock starts at inventory creation"

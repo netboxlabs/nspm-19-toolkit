@@ -1,6 +1,16 @@
 {#- NSPM-19 toolkit: device or VM inventory export. SPDX-License-Identifier: Apache-2.0 -#}
+{#- Exposure matches the toolkit scripts: internet-facing if the asset, any of its addresses, or a public address that NATs to one of them is marked internet-facing. -#}
 {%- macro q(v) %}"{{ (v if v is not none else '')|string|replace('"', '""') }}"{% endmacro -%}
 name,status,role,site,primary_ip,platform,system_id,it_ot,fips199_impact,exposure,risk,remediation_status,last_vuln_scan,validated_findings,eol_date,replacement_target
 {% for obj in queryset -%}
-{{ q(obj.name) }},{{ q(obj.status) }},{{ q(obj.role) }},{{ q(obj.site) }},{{ q(obj.primary_ip) }},{{ q(obj.platform) }},{{ q(obj.cf.nspm19_system_id) }},{{ q(obj.cf.nspm19_it_ot) }},{{ q(obj.cf.nspm19_fips199_impact) }},{{ q(obj.cf.nspm19_exposure) }},{{ q(obj.cf.nspm19_risk) }},{{ q(obj.cf.nspm19_remediation_status) }},{{ q(obj.cf.nspm19_last_vuln_scan) }},{{ q(obj.cf.nspm19_validated_findings) }},{{ q(obj.cf.nspm19_eol_date) }},{{ q(obj.cf.nspm19_replacement_target) }}
+{%- set ns = namespace(facing=obj.cf.nspm19_exposure == 'internet-facing', unknown=false, internal=false) -%}
+{%- if not ns.facing -%}
+{%- for iface in obj.interfaces.all() -%}{%- for ip in iface.ip_addresses.all() -%}
+{%- for addr in [ip] + (ip.nat_outside.all()|list) -%}
+{%- if addr.cf.nspm19_exposure == 'internet-facing' %}{% set ns.facing = true %}{% elif addr.cf.nspm19_exposure == 'unknown' %}{% set ns.unknown = true %}{% elif addr.cf.nspm19_exposure == 'internal' %}{% set ns.internal = true %}{% endif -%}
+{%- endfor -%}
+{%- endfor -%}{%- endfor -%}
+{%- endif -%}
+{%- set exposure = 'internet-facing' if ns.facing else (obj.cf.nspm19_exposure or ('unknown' if ns.unknown else ('internal' if ns.internal else ''))) -%}
+{{ q(obj.name) }},{{ q(obj.status) }},{{ q(obj.role) }},{{ q(obj.site) }},{{ q(obj.primary_ip) }},{{ q(obj.platform) }},{{ q(obj.cf.nspm19_system_id) }},{{ q(obj.cf.nspm19_it_ot) }},{{ q(obj.cf.nspm19_fips199_impact) }},{{ q(exposure) }},{{ q(obj.cf.nspm19_risk) }},{{ q(obj.cf.nspm19_remediation_status) }},{{ q(obj.cf.nspm19_last_vuln_scan) }},{{ q(obj.cf.nspm19_validated_findings) }},{{ q(obj.cf.nspm19_eol_date) }},{{ q(obj.cf.nspm19_replacement_target) }}
 {% endfor %}

@@ -34,7 +34,7 @@ NetBox's change log records who changed what and when, before and after. That se
 
 ## When the inventory and the network disagree
 
-Discovery adds what it finds. It doesn't decide that something has disappeared, or that a change was unauthorized. Comparing what's live against what's recorded, and deciding what to do about each difference, is drift management. With free tools, re-import your nmap scans on a schedule: the importer clears ports that have closed, and "Last observed by discovery" stops advancing on addresses where nothing is open any more, so filter for old dates and investigate. (orb-agent's results carry no scan time, so for addresses fed by orb-agent that date records when ports first appeared or last changed.)
+Discovery adds what it finds. It doesn't remove addresses or assets that have gone away, or decide that a change was unauthorized. Comparing what's live against what's recorded, and deciding what to do about each difference, is drift management. With free tools, re-import your nmap scans on a schedule: the importer clears ports that have closed, and "Last observed by discovery" stops advancing on addresses where nothing is open any more, so filter for old dates and investigate. (orb-agent's results carry no scan time, so for addresses fed by orb-agent that date records when ports first appeared or last changed.)
 
 !!! abstract "Optional, from NetBox Labs: NetBox Assurance"
     NetBox Assurance does this comparison for you. It discovers your network, compares the results with the record, and flags each difference as a deviation for your team to review before the record changes. It's a paid add-on for NetBox Enterprise and NetBox Cloud. See the [NetBox Assurance documentation](https://netboxlabs.com/docs/assurance/).
