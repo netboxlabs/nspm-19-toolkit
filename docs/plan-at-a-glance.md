@@ -24,6 +24,8 @@ Recommended in the first week
 
 **How the toolkit helps.** It compares the three ways to run NetBox: self-hosted NetBox Community, NetBox Enterprise, and NetBox Cloud. Community is enough for everything in this toolkit. The page also includes a hardening checklist aimed at sec. 2(b) and a short path to a working instance.
 
+**Optional, from NetBox Labs.** For a fully supported deployment on a disconnected network, including where the inventory is handled as classified information, NetBox Enterprise offers an Air Gap tier.
+
 **Playbook:** [Get NetBox running](playbook/get-netbox-running.md)
 
 ## Prepare NetBox for NSPM-19
@@ -77,6 +79,8 @@ The memo doesn't define "internet-facing." We use: reachable from the public int
 3. **Reconcile.** Script 1 lists every gap: unclassified exposure, no owning system, no IT or OT designation, no justification, or a stale review.
 
 To keep the inventory current after day 30, see [Keeping it dynamic](keeping-it-dynamic.md).
+
+**Optional, from NetBox Labs.** NetBox Assurance helps keep the inventory actively maintained by flagging drift between the network and the record for review. NetBox Change Management requires approval before changes reach the record.
 
 ??? quote "Memo text: sec. 2(a)(i)"
     "within 30 days of the date of this memorandum, identify and create a dynamically maintained inventory of internet-facing information technology (IT) (technology used to acquire, store, process, or transmit information) and operational technology (OT) (programmable systems or devices that interact with the physical environment) systems, using automated discovery methods where appropriate;"

@@ -18,3 +18,11 @@
 }
 /* Muted deadline line directly under a heading (plan at a glance) */
 .md-typeset .subtitle { color: var(--md-default-fg-color--light); font-size: 0.85em; margin-top: -0.6em; }
+/* "Optional, from NetBox Labs" callouts: commercial capabilities, visually distinct from the free path */
+.md-typeset .admonition.netbox-labs, .md-typeset details.netbox-labs { background-color: #3f51b51a; }
+.md-typeset .netbox-labs > .admonition-title::before, .md-typeset .netbox-labs > summary::before {
+  background-color: #3f51b5;
+  -webkit-mask-image: var(--md-admonition-icon--abstract);
+  mask-image: var(--md-admonition-icon--abstract);
+}
+.md-typeset .netbox-labs > .admonition-title::after, .md-typeset .netbox-labs > summary::after { color: #3f51b5; }

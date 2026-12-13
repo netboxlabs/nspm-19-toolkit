@@ -140,6 +140,9 @@ Script 0 reads the scan results that orb-agent writes into each address's commen
 - creates matching services on the device or VM, unless you turn that option off
 - sets exposure to `unknown` on unclassified addresses in declared public space
 
+!!! netbox-labs "Optional, from NetBox Labs: NetBox Assurance"
+    NetBox Assurance, a paid add-on for NetBox Enterprise and NetBox Cloud, helps keep the inventory actively maintained. It discovers your network, compares what it finds with the record, and flags each difference as a deviation. Your team reviews each deviation before the record changes. Assurance also brings in data from commercial discovery integrations, such as AWS VPC IPAM for cloud addresses. See the [NetBox Assurance documentation](https://netboxlabs.com/docs/assurance/).
+
 ## Step 4: Reconcile
 
 Run script **1. Internet-facing inventory and gaps**. It checks:

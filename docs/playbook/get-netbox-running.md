@@ -57,6 +57,9 @@ orb-agent (open source, Public Preview) needs to reach the networks it scans. It
 
 ## Disconnected networks
 
+!!! netbox-labs "Optional, from NetBox Labs: NetBox Enterprise Air Gap"
+    For a fully supported deployment on a disconnected network, NetBox Enterprise's Air Gap tier is an appliance built for that environment. It runs inside your enclave, on your infrastructure. NetBox Labs supports it, including 24/7 support for high-priority issues, and it includes access to SOC 2 reports and penetration test results. That makes it an option where your inventory must be handled as classified information (sec. 2(b)). Your agency's authorizing official decides whether it meets your requirements. See the [Air Gap documentation](https://netboxlabs.com/docs/enterprise/nbe-airgap-appliance/).
+
 NetBox, orb-agent, and this kit all work without internet access. The kit's own code makes no outbound calls. To set them up inside the enclave, mirror the container images, the Python packages, and this repository. Package installs, image pulls, and any AI model you connect do make outbound calls, so plan for them.
 
 ## Completion criteria
