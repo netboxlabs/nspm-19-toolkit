@@ -4,7 +4,7 @@
 
 [NSPM-19](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/) (*Strengthening American Cybersecurity in the Era of Super Intelligence*, December 11, 2026) gives each federal civilian agency **30 days** to "identify and create a dynamically maintained inventory of internet-facing information technology (IT) [...] and operational technology (OT) [...] systems, using automated discovery methods where appropriate" (sec. 2(a)(i)). High-impact system identification, risk assessments, deeper vulnerability scanning, removal of unnecessary internet exposure, and an end-of-life replacement roadmap follow within 12 months.
 
-**Read the guide on the NetBox Labs documentation site: [netboxlabs.com/docs/learn/nspm-19](https://netboxlabs.com/docs/learn/nspm-19/).** It lays out the memo's requirements as a step-by-step plan, with a deadline-by-deadline playbook from getting NetBox running to month 12.
+**Read the guide on the NetBox Labs documentation site: [netboxlabs.com/docs/nspm-19](https://netboxlabs.com/docs/nspm-19/).** It lays out the memo's requirements as a step-by-step plan, with a deadline-by-deadline playbook from getting NetBox running to month 12.
 
 This repository contains the toolkit the guide uses:
 
@@ -14,7 +14,7 @@ This repository contains the toolkit the guide uses:
   - orb-agent (Public Preview) discovery configuration and an nmap importer
   - setup for connecting agency-authorized AI through the open source NetBox MCP Server
   - a fictional sample agency to practice on
-- **[A one-page checklist](https://netboxlabs.com/docs/learn/nspm-19/checklist/)** for the Action Officer.
+- **[A one-page checklist](https://netboxlabs.com/docs/nspm-19/checklist/)** for the Action Officer.
 
 ## Quickstart
 
@@ -27,11 +27,11 @@ python3 kit/bootstrap/nspm19_bootstrap.py
 # Then upload kit/scripts/nspm19.py in NetBox: Customization > Scripts > Add
 ```
 
-Need NetBox first? See [Get NetBox running](https://netboxlabs.com/docs/learn/nspm-19/playbook/get-netbox-running/). The [Preparing NetBox for NSPM-19](https://netboxlabs.com/docs/learn/nspm-19/playbook/prepare-netbox/) page covers the bootstrap and scripts in more detail. For the whole sequence, start with [the plan at a glance](https://netboxlabs.com/docs/learn/nspm-19/plan-at-a-glance/).
+Need NetBox first? See [Get NetBox running](https://netboxlabs.com/docs/nspm-19/playbook/get-netbox-running/). The [Preparing NetBox for NSPM-19](https://netboxlabs.com/docs/nspm-19/playbook/prepare-netbox/) page covers the bootstrap and scripts in more detail. For the whole sequence, start with [the plan at a glance](https://netboxlabs.com/docs/nspm-19/plan-at-a-glance/).
 
 ## Contributing to the guide
 
-The guide's source is in [`docs/`](docs/), and its navigation is in [`mkdocs.yml`](mkdocs.yml). The NetBox Labs documentation site syncs it from this repository, so changes merged here appear at [netboxlabs.com/docs/learn/nspm-19](https://netboxlabs.com/docs/learn/nspm-19/) after the next sync. Write plain Markdown: the documentation site converts MkDocs-style admonitions (`!!! note "Title"`) of the standard types, but not custom types or attribute lists.
+The guide's source is in [`docs/`](docs/), and its navigation is in [`mkdocs.yml`](mkdocs.yml). The NetBox Labs documentation site syncs it from this repository, so changes merged here appear at [netboxlabs.com/docs/nspm-19](https://netboxlabs.com/docs/nspm-19/) after the next sync. Write plain Markdown: the documentation site converts MkDocs-style admonitions (`!!! note "Title"`) of the standard types, but not custom types or attribute lists.
 
 To preview the guide locally with Zensical:
 
@@ -55,4 +55,4 @@ The code is licensed [Apache 2.0](LICENSE) and the written guidance [CC BY 4.0](
 
 This toolkit reflects NetBox Labs' own reading of NSPM-19. It is guidance, not legal advice or an official interpretation, and using it does not by itself establish compliance with NSPM-19. Your agency's counsel and any implementing guidance take precedence.
 
-Published by [NetBox Labs](https://netboxlabs.com/), the commercial steward of NetBox. When the deadlines have passed and you want help running NetBox for the long term, see [Next steps with NetBox Labs](https://netboxlabs.com/docs/learn/nspm-19/next-steps/).
+Published by [NetBox Labs](https://netboxlabs.com/), the commercial steward of NetBox. When the deadlines have passed and you want help running NetBox for the long term, see [Next steps with NetBox Labs](https://netboxlabs.com/docs/nspm-19/next-steps/).

@@ -1,3 +1,3 @@
 # Dependencies for previewing the guide locally with Zensical (https://zensical.org).
-# The published guide is on the NetBox Labs documentation site: https://netboxlabs.com/docs/learn/nspm-19/
+# The published guide is on the NetBox Labs documentation site: https://netboxlabs.com/docs/nspm-19/
 zensical>=0.1.6

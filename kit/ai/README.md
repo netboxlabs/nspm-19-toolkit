@@ -21,7 +21,7 @@ The assistant sees whatever the token can see, and anything the model reads leav
 
 ## Prompts mapped to the memo
 
-The guide's [Putting authorized AI to work](https://netboxlabs.com/docs/learn/nspm-19/authorized-ai/#prompts-mapped-to-the-memo) page has example prompts for each memo task. They work with any MCP-capable assistant connected to a NetBox that the NSPM-19 bootstrap has prepared. Treat the answers as leads, and check anything the model tells you against NetBox before you act on it or report it.
+The guide's [Putting authorized AI to work](https://netboxlabs.com/docs/nspm-19/authorized-ai/#prompts-mapped-to-the-memo) page has example prompts for each memo task. They work with any MCP-capable assistant connected to a NetBox that the NSPM-19 bootstrap has prepared. Treat the answers as leads, and check anything the model tells you against NetBox before you act on it or report it.
 
 ## Agent Skills
 
