@@ -2,7 +2,7 @@
 
 NSPM-19 sec. 2(b) says inventories and assessments "shall be handled and protected consistent with their sensitivity, including as controlled unclassified information or classified information where appropriate." An inventory of internet-facing systems, their open ports, and their unremediated vulnerabilities is a roadmap for an attacker, so deploy NetBox the way you would any system holding sensitive security data. Ask your ISSO where the inventory belongs before you load real data.
 
-This page covers self-hosted NetBox Community, which is free and enough for everything in the toolkit. To compare it with NetBox Enterprise and NetBox Cloud, see [Get NetBox running](../../docs/playbook/get-netbox-running.md).
+This page covers self-hosted NetBox Community, which is free and enough for everything in the toolkit. To compare it with NetBox Enterprise and NetBox Cloud, see [Get NetBox running](https://netboxlabs.com/docs/learn/nspm-19/playbook/get-netbox-running/).
 
 ## Option A: NetBox Community with Docker (fastest)
 
@@ -27,7 +27,7 @@ Follow the [NetBox installation guide](https://netboxlabs.com/docs/netbox/instal
 
 ## Hardening
 
-Before you load real data, work through the [hardening checklist](../../docs/playbook/get-netbox-running.md#hardening-checklist) in the guide. It covers network placement, TLS, SSO, least privilege, change logging, backups, patching, and marking.
+Before you load real data, work through the [hardening checklist](https://netboxlabs.com/docs/learn/nspm-19/playbook/get-netbox-running/#hardening-checklist) in the guide. It covers network placement, TLS, SSO, least privilege, change logging, backups, patching, and marking.
 
 ## Optional: Diode for automated discovery
 

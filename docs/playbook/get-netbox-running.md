@@ -8,7 +8,7 @@ The memo doesn't set a deadline for this step, but every later step depends on i
 ## Mind sec. 2(b) from the start
 
 > "Inventories and assessments under this section shall be handled and protected consistent with their sensitivity, including as controlled unclassified information or classified information where appropriate."
-> — NSPM-19 sec. 2(b)
+> (NSPM-19 sec. 2(b))
 
 An inventory of every internet-facing system, its open ports, and its unremediated vulnerabilities is exactly what an attacker wants. Talk to your ISSO about where it may live before you load real data. That conversation decides which of the options below fits.
 
@@ -57,7 +57,7 @@ orb-agent (open source, Public Preview) needs to reach the networks it scans. It
 
 ## Disconnected networks
 
-!!! netbox-labs "Optional, from NetBox Labs: NetBox Enterprise Air Gap"
+!!! abstract "Optional, from NetBox Labs: NetBox Enterprise Air Gap"
     For a fully supported deployment on a disconnected network, NetBox Enterprise's Air Gap tier is an appliance built for that environment. It runs inside your enclave, on your infrastructure. NetBox Labs supports it, including 24/7 support for high-priority issues, and it includes access to SOC 2 reports and penetration test results. That makes it an option where your inventory must be handled as classified information (sec. 2(b)). Your agency's authorizing official decides whether it meets your requirements. See the [Air Gap documentation](https://netboxlabs.com/docs/enterprise/nbe-airgap-appliance/).
 
 NetBox, orb-agent, and this kit all work without internet access. The kit's own code makes no outbound calls. To set them up inside the enclave, mirror the container images, the Python packages, and this repository. Package installs, image pulls, and any AI model you connect do make outbound calls, so plan for them.

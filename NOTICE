@@ -1,7 +1,7 @@
 NSPM-19 Compliance Toolkit
 Copyright NetBox Labs, Inc.
 
-Code (everything under kit/, plus zensical.toml and other build files) is licensed
+Code (everything under kit/, plus mkdocs.yml and other build files) is licensed
 under the Apache License, Version 2.0. See LICENSE.
 
 Written guidance (everything under docs/, and README.md) is licensed

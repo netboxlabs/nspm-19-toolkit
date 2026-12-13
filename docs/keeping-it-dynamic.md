@@ -18,7 +18,7 @@ Discovery catches what change management missed. Better still, make sure changes
 - **New cloud accounts and public IPs:** add a step to your cloud onboarding: declare the range in NetBox and tag it `nspm19-agency-public`.
 - **Decommissioning:** set the device or VM status to `decommissioning` or `offline`, and the asset-level scripts (2, 4, 5, and 6) drop it from scope. Release or delete its public addresses too. Script 1 keeps checking every address in declared public space, because an address can stay live after its asset is gone.
 
-!!! netbox-labs "Optional, from NetBox Labs: NetBox Change Management"
+!!! abstract "Optional, from NetBox Labs: NetBox Change Management"
     To govern changes to the inventory itself, NetBox Change Management requires approval before a change merges into the record. Changes are staged in a branch with NetBox Branching. Policies set who approves and how many approvals it takes, and reviewers can comment on specific changes. That suits decisions you'll want reviewed, such as an exposure justification or a risk acceptance. It's available on every NetBox Enterprise tier, and on NetBox Cloud Professional and Premium. See the [Change Management documentation](https://netboxlabs.com/docs/changes/).
 
 ## Get notified
@@ -36,5 +36,5 @@ NetBox's change log records who changed what and when, before and after. That se
 
 Discovery adds what it finds. It doesn't decide that something has disappeared, or that a change was unauthorized. Comparing what's live against what's recorded, and deciding what to do about each difference, is drift management. With free tools, re-import your nmap scans on a schedule: the importer clears ports that have closed, and "Last observed by discovery" stops advancing on addresses where nothing is open any more, so filter for old dates and investigate. (orb-agent's results carry no scan time, so for addresses fed by orb-agent that date records when ports first appeared or last changed.)
 
-!!! netbox-labs "Optional, from NetBox Labs: NetBox Assurance"
+!!! abstract "Optional, from NetBox Labs: NetBox Assurance"
     NetBox Assurance does this comparison for you. It discovers your network, compares the results with the record, and flags each difference as a deviation for your team to review before the record changes. It's a paid add-on for NetBox Enterprise and NetBox Cloud. See the [NetBox Assurance documentation](https://netboxlabs.com/docs/assurance/).

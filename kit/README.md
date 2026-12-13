@@ -39,7 +39,7 @@ python3 kit/sample-data/load_sample_data.py
 #          $NETBOX_URL/api/extras/scripts/upload/)
 ```
 
-Then follow the [plan at a glance](../docs/plan-at-a-glance.md). [Preparing NetBox for NSPM-19](../docs/playbook/prepare-netbox.md) covers these setup steps in more detail.
+Then follow the [plan at a glance](https://netboxlabs.com/docs/learn/nspm-19/plan-at-a-glance/). [Preparing NetBox for NSPM-19](https://netboxlabs.com/docs/learn/nspm-19/playbook/prepare-netbox/) covers these setup steps in more detail.
 
 ## What the bootstrap adds
 

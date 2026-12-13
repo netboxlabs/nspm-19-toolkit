@@ -5,7 +5,7 @@
 On December 11, 2026, the President signed [National Security Presidential Memorandum 19](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/), *Strengthening American Cybersecurity in the Era of Super Intelligence*. Its first agency deadline arrives fast. Within 30 days, the memo directs each federal civilian agency to:
 
 > "identify and create a dynamically maintained inventory of internet-facing information technology (IT) [...] and operational technology (OT) [...] systems, using automated discovery methods where appropriate"
-> — NSPM-19 sec. 2(a)(i)
+> (NSPM-19 sec. 2(a)(i))
 
 Risk assessments, high-impact system analysis, deeper vulnerability scanning, removal of unnecessary internet exposure, and an end-of-life replacement roadmap follow over the next twelve months. All of it depends on the first step: an accurate, current record of what you have and what the internet can reach.
 
@@ -13,14 +13,10 @@ That record is what [NetBox](https://github.com/netbox-community/netbox) was bui
 
 ## What's in the toolkit
 
-<div class="grid cards" markdown>
-
 - **[The plan at a glance](plan-at-a-glance.md):** each requirement in timeline order, with the memo section, what we understand it to require, and how the toolkit helps.
-- **[The playbook](playbook/get-netbox-running.md):** step by step, deadline by deadline, from getting NetBox running to month 12.
-- **[The starter kit](https://github.com/netboxlabs/nspm-19-toolkit/tree/main/kit):** working code. A one-command NetBox setup, seven NSPM-19 reports and tools, discovery configuration, an nmap importer, and AI integration. All of it is Apache 2.0 licensed.
+- **[The playbook](playbook/index.md):** step by step, deadline by deadline, from getting NetBox running to month 12.
+- **[The toolkit on GitHub](https://github.com/netboxlabs/nspm-19-toolkit):** working code. A one-command NetBox setup, seven NSPM-19 reports and tools, discovery configuration, an nmap importer, and AI integration. All of it is Apache 2.0 licensed. Download a numbered release from the [releases page](https://github.com/netboxlabs/nspm-19-toolkit/releases).
 - **[Printable checklist](checklist.md):** one page for your Action Officer.
-
-</div>
 
 ## The timeline
 
