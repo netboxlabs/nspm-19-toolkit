@@ -1,3 +1,7 @@
+---
+description: "Keep the inventory current after day 30 with scheduled discovery, event rules, and the change log."
+---
+
 # Keeping it dynamic
 
 Sec. 2(a)(i) asks for a "dynamically maintained" inventory. A snapshot taken on day 30 stops being accurate on day 31. Here's how to keep the inventory current without heroics.

@@ -1,3 +1,7 @@
+---
+description: "Choose how to run NetBox, deploy it inside your boundary, and harden it before you load NSPM-19 data."
+---
+
 # Get NetBox running
 
 !!! tip "Already running NetBox 4.4 or later?"

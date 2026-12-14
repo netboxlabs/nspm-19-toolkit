@@ -1,3 +1,7 @@
+---
+description: "Assess every internet-facing system, then remediate, document controls, or remove exposure in risk order."
+---
+
 # Day 90: Risk and exposure
 
 **Deadline:** March 11, 2027 (sec. 2(a)(ii))

@@ -1,3 +1,7 @@
+---
+description: "Build a prioritized roadmap to remove or replace outdated and end-of-life systems."
+---
+
 # Month 12: End-of-life roadmap
 
 **Deadline:** outdated and end-of-life systems removed or replaced as rapidly as practicable, and no later than December 11, 2027 (sec. 2(a)(iii))

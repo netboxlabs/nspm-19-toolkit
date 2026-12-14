@@ -1,3 +1,7 @@
+---
+description: "Set the parameters for deeper vulnerability scans of high-impact systems, and use NetBox to scope the scans and record the results."
+---
+
 # Day 60: Deep scan scoping
 
 **Deadline:** February 9, 2027 (sec. 2(a)(vii))

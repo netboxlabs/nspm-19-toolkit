@@ -1,3 +1,7 @@
+---
+description: "Designate the senior official who coordinates your agency's NSPM-19 work, and name the working team."
+---
+
 # Day 15: Designate an Action Officer
 
 **Deadline:** December 26, 2026 (sec. 6(b))

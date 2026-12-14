@@ -1,3 +1,7 @@
+---
+description: "Draft the written summaries your Action Officer sends to the National Cyber Director and NSC/HSC staff."
+---
+
 # Reporting to the NCD
 
 **Deliverables:** written summaries to the National Cyber Director and NSC/HSC staff, through the Action Officer (sec. 2(a)(iv) and 2(a)(ix))

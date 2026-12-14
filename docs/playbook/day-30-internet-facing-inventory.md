@@ -1,3 +1,7 @@
+---
+description: "Build a dynamically maintained inventory of internet-facing IT and OT systems with NetBox and automated discovery."
+---
+
 # Day 30: Internet-facing inventory
 
 **Deadline:** January 10, 2027 (sec. 2(a)(i))

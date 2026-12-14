@@ -1,3 +1,7 @@
+---
+description: "Plan, start, and complete the deeper vulnerability analysis of non-high-impact systems."
+---
+
 # Day 180: Everything else
 
 **Deadline:** June 9, 2027 (sec. 2(a)(viii))

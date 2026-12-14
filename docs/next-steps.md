@@ -1,3 +1,7 @@
+---
+description: "How NetBox Labs can help once the deadlines pass, from supported deployments to capabilities that build on the toolkit."
+---
+
 # Next steps with NetBox Labs
 
 Everything in this toolkit works with free software, and you can run it that way for as long as it serves you. NetBox is open source and stays that way.
