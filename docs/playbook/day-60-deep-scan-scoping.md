@@ -1,3 +1,7 @@
+---
+description: "Turn the high-impact register into prioritized scanner targets, and record scan dates and validated findings."
+---
+
 # Day 60: Deep scan scoping
 
 **Deadline:** February 9, 2027 (sec. 2(a)(vii))

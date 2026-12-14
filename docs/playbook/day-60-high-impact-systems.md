@@ -1,3 +1,7 @@
+---
+description: "Identify high-impact systems in the inventory, then assess the risks of each one."
+---
+
 # Day 60: High-impact systems
 
 **Deadlines:**

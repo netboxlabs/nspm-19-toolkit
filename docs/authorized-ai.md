@@ -1,3 +1,7 @@
+---
+description: "Give an agency-authorized AI assistant read-only access to the inventory through the open source NetBox MCP Server."
+---
+
 # Putting authorized AI to work
 
 NSPM-19 expects agencies to take the sec. 2(a) actions "using SI models and SI-enabled tools as authorized, appropriate, and effective." As we read it, the qualifier leaves the choice of tools, and whether to use them for a given task, to your agency. Nothing in this toolkit requires AI. Whatever models your agency authorizes, they can only reason about infrastructure they can see. Give them an accurate, structured inventory, and they can triage gaps, review exposure, and draft reports alongside your team. Without one, they guess.

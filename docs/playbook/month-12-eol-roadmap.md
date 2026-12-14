@@ -1,3 +1,7 @@
+---
+description: "Record lifecycle dates once per model or operating system, then rank end-of-life assets for replacement."
+---
+
 # Month 12: End-of-life roadmap
 
 **Deadline:** outdated and end-of-life systems removed or replaced as rapidly as practicable, and no later than December 11, 2027 (sec. 2(a)(iii))

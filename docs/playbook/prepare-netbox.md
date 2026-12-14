@@ -1,3 +1,7 @@
+---
+description: "Add the toolkit's fields, saved filters, export templates, and scripts to NetBox, and set up access for the working team."
+---
+
 # Preparing NetBox for NSPM-19
 
 **Everyone does this step,** including agencies that already run NetBox. It adds what the rest of the playbook relies on: the NSPM-19 fields, tags, saved filters, export templates, and scripts, plus access for the people who will do the work.

@@ -1,8 +1,12 @@
+---
+description: "A one-page checklist of NSPM-19 deadlines and deliverables for the Action Officer."
+---
+
 # NSPM-19 agency checklist
 
 *For the Action Officer. Dates were computed from the memo date of December 11, 2026, so confirm them with your counsel. Items marked "(recommended)" are NetBox Labs suggestions, not memo requirements.*
 
-[Download the PDF](assets/nspm-19-checklist.pdf){ .md-button .no-print }
+[Download the PDF](https://github.com/netboxlabs/nspm-19-toolkit/raw/main/docs/assets/nspm-19-checklist.pdf){ .md-button .no-print }
 
 ## By Dec 26, 2026 (day 15)
 

@@ -1,3 +1,7 @@
+---
+description: "Every NSPM-19 deadline in order, with what the memo asks and how the toolkit helps."
+---
+
 # The plan at a glance
 
 NSPM-19 gives each federal civilian agency a series of deadlines over twelve months. This page lays them out in order, as a plan you can work through. Each step names the memo section it comes from, says briefly what we understand that section to require, and shows how the toolkit helps. Each step also links to a playbook page with the full detail.

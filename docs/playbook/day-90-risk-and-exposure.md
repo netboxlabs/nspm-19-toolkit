@@ -1,3 +1,7 @@
+---
+description: "Rate the risk of every internet-facing system, remove exposure that isn't needed, and remediate or document controls, highest risk first."
+---
+
 # Day 90: Risk and exposure
 
 **Deadline:** March 11, 2027 (sec. 2(a)(ii))

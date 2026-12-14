@@ -1,3 +1,7 @@
+---
+description: "How NSPM-19 lines up with existing CISA directives, NIST standards, and the CDM program."
+---
+
 # Related federal guidance
 
 NSPM-19 adds to what agencies already do. Several existing directives and standards ask for the same underlying capability: knowing what you have, what's exposed, and what's out of support. One well-kept inventory serves all of them. The table below is a starting map, not a crosswalk. Read each document for its actual requirements.

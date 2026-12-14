@@ -1,3 +1,7 @@
+---
+description: "Declare your public address space, find what answers on it, and give every internet-facing address an asset, a system, and an owner."
+---
+
 # Day 30: Internet-facing inventory
 
 **Deadline:** January 10, 2027 (sec. 2(a)(i))

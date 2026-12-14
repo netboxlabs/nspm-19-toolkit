@@ -1,3 +1,7 @@
+---
+description: "Step-by-step guidance for each NSPM-19 deadline, from setting up NetBox to reporting."
+---
+
 # Playbook
 
 The playbook takes you through NSPM-19 step by step, deadline by deadline. Each page covers one step: what the memo asks, how to do it with NetBox and the toolkit, and the completion criteria. For a one-page view of the whole sequence, see [The plan at a glance](../plan-at-a-glance.md).
