@@ -7,8 +7,7 @@ The memo doesn't set a deadline for this step, but every later step depends on i
 
 ## Mind sec. 2(b) from the start
 
-> "Inventories and assessments under this section shall be handled and protected consistent with their sensitivity, including as controlled unclassified information or classified information where appropriate."
-> (NSPM-19 sec. 2(b))
+> Inventories and assessments under this section shall be handled and protected consistent with their sensitivity, including as controlled unclassified information or classified information where appropriate.
 
 An inventory of every internet-facing system, its open ports, and its unremediated vulnerabilities is exactly what an attacker wants. Talk to your ISSO about where it may live before you load real data. That conversation decides which of the options below fits.
 

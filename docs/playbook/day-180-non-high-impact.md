@@ -2,7 +2,7 @@
 
 **Deadline:** June 9, 2027 (sec. 2(a)(viii))
 
-> "establish and begin implementing a risk-prioritized plan to extend the vulnerability analysis described in subsection (a)(vii) of this section to non-high-impact systems, and complete that analysis within 180 days of the date of this memorandum"
+> establish and begin implementing a risk-prioritized plan to extend the vulnerability analysis described in subsection (a)(vii) of this section to non-high-impact systems, and complete that analysis within 180 days of the date of this memorandum
 
 The memo asks you to "establish and begin implementing" the plan, not only to finish by day 180. Write it by about day 90, so at least three monthly batches fit before June 9. The plan is mostly already built. Script **4. Deep vulnerability scan scope** puts non-high-impact assets into phase 3 (internet-facing) and phase 4 (everything else), in risk order.
 

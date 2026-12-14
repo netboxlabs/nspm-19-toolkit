@@ -2,7 +2,7 @@
 
 **Deadline:** outdated and end-of-life systems removed or replaced as rapidly as practicable, and no later than December 11, 2027 (sec. 2(a)(iii))
 
-> "establish a prioritized roadmap to ensure that outdated or end-of-life systems are removed or replaced as rapidly as practicable, subject to the availability of appropriations, but no later than 12 months from the date of this memorandum"
+> establish a prioritized roadmap to ensure that outdated or end-of-life systems are removed or replaced as rapidly as practicable, subject to the availability of appropriations, but no later than 12 months from the date of this memorandum
 
 Build the roadmap early. Replacement needs procurement, and procurement needs lead time.
 

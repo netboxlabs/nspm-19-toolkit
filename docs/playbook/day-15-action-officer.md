@@ -2,7 +2,7 @@
 
 **Deadline:** December 26, 2026 (sec. 6(b))
 
-> "Within 15 days of the date of this memorandum, the heads of agencies with responsibilities under this memorandum shall designate a senior official to serve as that agency's Action Officer and identify that official to the NCD and NSC/HSC staff."
+> Within 15 days of the date of this memorandum, the heads of agencies with responsibilities under this memorandum shall designate a senior official to serve as that agency's Action Officer and identify that official to the NCD and NSC/HSC staff.
 
 The memo's first deadline is organizational, and it doesn't involve NetBox. It's here so the playbook covers every deadline.
 

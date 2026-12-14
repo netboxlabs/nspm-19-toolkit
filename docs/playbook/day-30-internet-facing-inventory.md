@@ -2,7 +2,7 @@
 
 **Deadline:** January 10, 2027 (sec. 2(a)(i))
 
-> "identify and create a dynamically maintained inventory of internet-facing information technology (IT) [...] and operational technology (OT) [...] systems, using automated discovery methods where appropriate"
+> identify and create a dynamically maintained inventory of internet-facing information technology (IT) [...] and operational technology (OT) [...] systems, using automated discovery methods where appropriate
 
 This is the requirement everything else builds on. The approach has two halves. Work from what you **know** (registered address space, records, configurations) and what you **observe** (discovery), then reconcile them until every internet-facing address has a system, an owner, and a reason to be exposed.
 

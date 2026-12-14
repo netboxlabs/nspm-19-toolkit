@@ -2,7 +2,7 @@
 
 **Deadline:** February 9, 2027 (sec. 2(a)(vii))
 
-> "establish the parameters for deeper vulnerability scans and analysis of artifacts associated with high-impact systems, and, using such tools, analyze system artifacts and validate and rank findings by the degree of risk the findings raise in the particular context of the affected systems"
+> establish the parameters for deeper vulnerability scans and analysis of artifacts associated with high-impact systems, and, using such tools, analyze system artifacts and validate and rank findings by the degree of risk the findings raise in the particular context of the affected systems
 
 NetBox doesn't scan. Your scanners do that: CDM tools, Tenable, Greenbone/OpenVAS, Nuclei, or whatever your agency uses. NetBox handles the two things scanners can't do alone. It decides **what to scan and in what order**, from an inventory that's actually current, and it keeps the **results with the asset**, so findings can be ranked "in the particular context of the affected systems."
 

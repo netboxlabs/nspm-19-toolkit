@@ -2,10 +2,9 @@
 
 **A free, practical guide for federal civilian agencies building the inventory and risk program that NSPM-19 requires, with open source tools you can deploy this week.**
 
-On December 11, 2026, the President signed [National Security Presidential Memorandum 19](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/), *Strengthening American Cybersecurity in the Era of Super Intelligence*. Its first agency deadline arrives fast. Within 30 days, the memo directs each federal civilian agency to:
+On December 11, 2026, the President signed [National Security Presidential Memorandum 19](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/), *Strengthening American Cybersecurity in the Era of Super Intelligence*. Its first agency deadline arrives fast. Within 30 days, the memo directs each federal civilian agency (sec. 2(a)(i)) to:
 
-> "identify and create a dynamically maintained inventory of internet-facing information technology (IT) [...] and operational technology (OT) [...] systems, using automated discovery methods where appropriate"
-> (NSPM-19 sec. 2(a)(i))
+> identify and create a dynamically maintained inventory of internet-facing information technology (IT) [...] and operational technology (OT) [...] systems, using automated discovery methods where appropriate
 
 Risk assessments, high-impact system analysis, deeper vulnerability scanning, removal of unnecessary internet exposure, and an end-of-life replacement roadmap follow over the next twelve months. All of it depends on the first step: an accurate, current record of what you have and what the internet can reach.
 

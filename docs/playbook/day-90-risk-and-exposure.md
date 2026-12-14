@@ -2,7 +2,7 @@
 
 **Deadline:** March 11, 2027 (sec. 2(a)(ii))
 
-> "conduct a comprehensive risk assessment of each system identified through subsection (a)(i) of this section, and, on a risk-prioritized timeline: (A) where operationally feasible, remediate any vulnerabilities identified through this subsection; (B) where timely remediation is not operationally feasible, implement and document appropriate controls; and (C) remove any internet exposure that is not operationally necessary"
+> conduct a comprehensive risk assessment of each system identified through subsection (a)(i) of this section, and, on a risk-prioritized timeline: (A) where operationally feasible, remediate any vulnerabilities identified through this subsection; (B) where timely remediation is not operationally feasible, implement and document appropriate controls; and (C) remove any internet exposure that is not operationally necessary
 
 Day 60 covered high-impact systems. As we read sec. 2(a)(ii), the 90-day deadline applies to a comprehensive risk assessment of **every** internet-facing system. The three kinds of action that follow run "on a risk-prioritized timeline," so we don't read the memo as requiring them all to be finished by day 90. Either way, start with the highest risks.
 
