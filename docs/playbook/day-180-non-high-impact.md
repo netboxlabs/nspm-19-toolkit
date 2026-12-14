@@ -1,5 +1,5 @@
 ---
-description: "Plan, start, and complete the deeper vulnerability analysis of non-high-impact systems."
+description: "Turn the scan scope into a monthly plan for everything that isn't high-impact, and track coverage to completion."
 ---
 
 # Day 180: Everything else

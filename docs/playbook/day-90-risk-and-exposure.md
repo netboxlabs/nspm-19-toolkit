@@ -1,5 +1,5 @@
 ---
-description: "Assess every internet-facing system, then remediate, document controls, or remove exposure in risk order."
+description: "Rate the risk of every internet-facing system, remove exposure that isn't needed, and remediate or document controls, highest risk first."
 ---
 
 # Day 90: Risk and exposure

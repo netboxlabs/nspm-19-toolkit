@@ -1,5 +1,5 @@
 ---
-description: "Build a prioritized roadmap to remove or replace outdated and end-of-life systems."
+description: "Record lifecycle dates once per model or operating system, then rank end-of-life assets for replacement."
 ---
 
 # Month 12: End-of-life roadmap

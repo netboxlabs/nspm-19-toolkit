@@ -1,5 +1,5 @@
 ---
-description: "Set the parameters for deeper vulnerability scans of high-impact systems, and use NetBox to scope the scans and record the results."
+description: "Turn the high-impact register into prioritized scanner targets, and record scan dates and validated findings."
 ---
 
 # Day 60: Deep scan scoping

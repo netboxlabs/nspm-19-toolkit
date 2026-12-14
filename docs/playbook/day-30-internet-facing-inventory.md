@@ -1,5 +1,5 @@
 ---
-description: "Build a dynamically maintained inventory of internet-facing IT and OT systems with NetBox and automated discovery."
+description: "Declare your public address space, find what answers on it, and give every internet-facing address an asset, a system, and an owner."
 ---
 
 # Day 30: Internet-facing inventory
